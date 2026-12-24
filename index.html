@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;margin:0;line-height:1.1}
-button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px}main :focus-visible{outline-color:var(--plum2)}
 header{background:var(--plum);color:#fff;padding:22px 16px 16px;border-radius:0 0 26px 26px}
@@ -32,7 +32,7 @@ form{display:flex;gap:8px}
 #cats button{min-height:60px;border-radius:13px;display:grid;place-items:center;align-content:center;gap:4px;font-size:13px;font-weight:500;color:#eee2f0}
 #cats [aria-checked=true]{background:#fff;color:var(--dark);font-weight:600}
 .tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
-.day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
+.day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input,dialog select{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
 main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats){display:none}
 section{margin-bottom:20px}
@@ -40,7 +40,7 @@ h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtre
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
 ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden}
 li{display:flex;align-items:center}.i{flex-wrap:wrap}li+li{border-top:1px solid var(--line)}
-.row{flex:1;min-height:54px;padding:9px 14px 9px 2px;text-align:left;overflow-wrap:anywhere;display:block}.row b{font-weight:500}.i.bought .row b{color:var(--mute)}
+.row{flex:1;min-height:54px;padding:9px 10px 9px 2px;text-align:left;overflow-wrap:anywhere;display:flex;align-items:center;gap:10px}.row>span{flex:1}.row>svg{color:var(--mute);width:32px;height:32px;padding:5px;border-radius:50%}.row[aria-expanded=true]>svg{color:var(--ink);background:var(--bg)}.row b{font-weight:500}.i.bought .row b{color:var(--mute)}
 /* the circle shows the status and marks an item bought in one tap */
 .dot{flex:none;align-self:stretch;width:52px;display:grid;place-items:center}.dot i{width:25px;height:25px;border-radius:50%;border:2px solid var(--s,color-mix(in srgb,var(--mute) 60%,transparent));display:grid;place-items:center;color:var(--s)}.dot svg{width:15px;height:15px;stroke-width:3}.bought .dot i{background:var(--s);color:var(--card)}
 .q{font-weight:600;color:var(--mute);white-space:nowrap}.note{display:block;font-size:15px;overflow-wrap:anywhere}
@@ -56,11 +56,12 @@ dl{margin:6px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);g
 .p{color:var(--plan)}.l{color:var(--late)}.b{color:var(--ok);font-weight:600}.m{color:var(--miss);font-weight:600}
 dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:20px 16px;width:calc(100% - 32px);max-width:400px}dialog::backdrop{background:#1a0d1d99}dialog h2{display:block;font-size:21px;margin:0 0 14px;overflow-wrap:anywhere}
 dialog>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}dialog button{min-height:48px;border-radius:13px;background:var(--bg);font-weight:600}dialog .go{background:var(--lemon);color:var(--dark)}
-dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;width:100%;margin:5px 0 14px}dialog>label{display:block;font-weight:600;font-size:15px}
+dialog label :is(input,select){background:var(--bg);color:var(--ink);color-scheme:inherit;width:100%;margin:5px 0 14px}dialog>label{display:block;font-weight:600;font-size:15px}
+dialog label select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 #clear{width:100%;min-height:50px;border-radius:15px;background:var(--card);font-weight:600}
 .empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{color:var(--ink);font-size:23px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
-#toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding-right:10px}
+#toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding:8px 10px 8px 0}
 .new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:15px;background:var(--lemon);color:var(--dark);font-weight:700;margin-bottom:14px}
 .n{display:block;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere}.n b{font-weight:600}.n p{margin:2px 0 0;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.n .meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.meta svg{width:15px;height:15px}
 .r{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:18px;margin-bottom:10px;padding:4px 14px 4px 0}.r .n{margin:0;padding:8px 0 8px 14px;flex:1}.r .ok{flex:none;min-height:44px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--card))}
@@ -110,7 +111,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.2.0';
+const RELEASE='1.3.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -123,6 +124,7 @@ const I={
 "list-ordered":` <path d="M10 6h11" /> <path d="M10 12h11" /> <path d="M10 18h11" /> <path d="M4 6h1v4" /> <path d="M4 10h2" /> <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />`,
 "heading":` <path d="M6 12h12" /> <path d="M6 20V4" /> <path d="M18 20V4" />`,
 "bold":` <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />`,
+"ellipsis":` <circle cx="5" cy="12" r="1" /> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" />`,
 "bell":` <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />`,
 "pin":` <path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />`,
 "x":` <path d="M18 6 6 18" /> <path d="m6 6 12 12" />`,
@@ -157,7 +159,7 @@ const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k
 const deviceStore=()=>{const K='shopping-list',read=()=>{try{return JSON.parse(mem.get(K))||{}}catch{return{}}};
   return{watch:cb=>cb(read()),put:async(id,v)=>{const a=read();a[id]=v;mem.set(K,JSON.stringify(a))},del:async id=>{const a=read();delete a[id];mem.set(K,JSON.stringify(a))}}};
 
-let view='list',picked=false,store,saved={},wait={},loaded=false,cat=CATS.some(c=>c[0]===mem.get('shopping-list-cat'))?mem.get('shopping-list-cat'):'grocery',tt;
+let view='list',picked=false,store,saved={},wait={},loaded=false,chosen='',cat='',tt;
 let open;const ready=new Promise(r=>open=r),queue={};
 const items=()=>Object.entries({...saved,...wait}).filter(([,v])=>v).map(([id,v])=>({id,...full(v)}));
 const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button>Undo</button>':''}`;if(undo)t.querySelector('button').onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)};
@@ -179,7 +181,7 @@ const acts=i=>{const s=status(i),b=(k,c,icon,l)=>`<button class="${c}" data-a="$
 /* a row is just the name until it is tapped; one row is open at a time */
 let opened=null;
 const row=i=>{const s=status(i),o=opened===i.id,id=esc(i.id);
-  return`<li class="i ${s}"><button class="dot" data-a="${i.done?'back':'buy'}" data-id="${id}" data-f="dot${id}" aria-label="${i.done?'Move '+esc(i.name)+' back to list':'Mark '+esc(i.name)+' as bought'}"><i>${s==='bought'?ic('check'):s==='notfound'?ic('x'):''}</i></button><button class="row" data-open="${id}" data-f="row${id}" aria-expanded="${o}">${title(i)}${when(i)}</button>${o?acts(i):''}</li>`};
+  return`<li class="i ${s}"><button class="dot" data-a="${i.done?'back':'buy'}" data-id="${id}" data-f="dot${id}" aria-label="${i.done?'Move '+esc(i.name)+' back to list':'Mark '+esc(i.name)+' as bought'}"><i>${s==='bought'?ic('check'):s==='notfound'?ic('x'):''}</i></button><button class="row" data-open="${id}" data-f="row${id}" aria-expanded="${o}"><span>${title(i)}${when(i)}</span>${ic('ellipsis')}</button>${o?acts(i):''}</li>`};
 const last=i=>i.log.at(-1)?.t||i.plan||'';
 const history=()=>{const a=items().sort((x,y)=>last(y).localeCompare(last(x))||y.at-x.at),g={};a.forEach(i=>(g[last(i).slice(0,7)]??=[]).push(i));
   $('#list').innerHTML=!a.length?(loaded?'<div class="empty"><h2>No history yet</h2>Items you plan, postpone and buy will show here with their dates.</div>':'<div class="empty">Opening your list…</div>'):Object.entries(g).map(([m,l])=>`<section><h2>${/^\d{4}-\d\d$/.test(m)?dt(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Earlier'}</h2><ul>${l.map(i=>{const c=CATS.find(c=>c[0]===i.cat)||CATS.at(-1);return`<li class="h" style="--k:${c[3]}">${ic(c[2])}<div>${title(i)}<dl>${i.log.map(e=>`<dt>${day(e.t)||'No date'}</dt><dd class="${{planned:'p',postponed:'l',moved:'p',retry:'p',notfound:'m',bought:'b'}[e.s]||''}">${e.s==='bought'?'Bought':e.s==='notfound'?'Not found':e.s==='retry'?'Trying again, for '+day(e.to):e.s==='postponed'?'Postponed to '+day(e.to):e.s==='moved'?'Moved to '+day(e.to):'Planned for '+day(e.to)}</dd>`).join('')}</dl>${!i.done?'':onList(i)?'<small class="on">On your list</small>':`<button class="again back" data-a="again" data-id="${esc(i.id)}" data-f="again${esc(i.id)}" aria-label="Buy again: ${esc(i.name)}">${ic('plus')}Buy again</button>`}</div><button class="x" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.name)} from history">${ic('x')}</button></li>`}).join('')}</ul></section>`).join('')};
@@ -233,9 +235,9 @@ const move=d=>{const i=items().find(x=>x.id===moving);if(!isDate(d)||d<today())r
   write(i.id,{...body(i),plan:d,log:[...i.log,{t:today(),s,to:d}]});toast(`${i.name} ${s} to ${near(d)}`,()=>write(i.id,body(i)))};
 const postpone=i=>{moving=i.id;dlg.innerHTML=`<h2>Postpone ${esc(i.name)}</h2><div><button data-d="${plus(1)}">Tomorrow</button><button data-d="${plus(7)}">In a week</button></div><label>Or pick a date<input type="date" id="to" min="${today()}" value="${i.plan>today()?i.plan:plus(1)}"></label><div style="margin:0"><button data-no>Cancel</button><button class="go">Postpone</button></div>`;dlg.showModal()};
 const edit=i=>{moving=i.id;const f=(id,l,v,m)=>`<label>${l}<input id="${id}" value="${esc(v)}" maxlength="${m}" autocomplete="off" enterkeyhint="done"></label>`;
-  dlg.innerHTML=`<h2>Edit item</h2>${f('e-name','Name',i.name,80)}${f('e-qty','Quantity',i.qty,20)}${f('e-note','Note',i.note,120)}<div style="margin:0"><button data-no>Cancel</button><button class="go" data-save>Save</button></div>`;dlg.showModal()};
+  dlg.innerHTML=`<h2>Edit item</h2>${f('e-name','Name',i.name,80)}${f('e-qty','Quantity',i.qty,20)}${f('e-note','Note',i.note,120)}<label>Category<select id="e-cat">${CATS.map(([k,l])=>`<option value="${k}"${k===i.cat?' selected':''}>${l}</option>`).join('')}</select></label><div style="margin:0"><button data-no>Cancel</button><button class="go" data-save>Save</button></div>`;dlg.showModal()};
 const save=()=>{const i=items().find(x=>x.id===moving),v=k=>$('#e-'+k).value.trim(),name=v('name');if(!name)return $('#e-name').focus();dlg.close();
-  if(i&&(name!==i.name||v('qty')!==(i.qty||'')||v('note')!==(i.note||'')))set(i,{name,qty:v('qty'),note:v('note')},'changed')};
+  if(i&&(name!==i.name||v('qty')!==(i.qty||'')||v('note')!==(i.note||'')||v('cat')!==i.cat))set(i,{name,cat:v('cat'),qty:v('qty'),note:v('note')},'changed')};
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id.startsWith('e-')){e.preventDefault();save()}});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-save]'))return save();if(e.target===dlg||e.target.closest('[data-no]'))return dlg.close();const b=e.target.closest('button');if(b)move(b.dataset.d||$('#to').value)});
 $('#date').addEventListener('change',e=>{picked=isDate(e.target.value)&&e.target.value!==today();if(!picked)e.target.value=today()});
@@ -288,19 +290,21 @@ $('#list').addEventListener('click',e=>{const d=e.target.closest('[data-note],[d
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=b.value.trim();if(!name)return b.focus();
-  const i={name,cat,qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=onList(i);
-  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();
+  const none=!cat,i={name,cat:cat||'other',qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=onList(i);
+  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();setCat(chosen);
   if(old&&i.qty&&i.qty!==old.qty)return set(old,{qty:i.qty},'was on your list, so its quantity was changed');
   if(old)return toast(old.name+' is already on your list');
-  create(i,picked?$('#date').value:today())});
+  create(i,picked?$('#date').value:today());if(none)toast(name+' is under Other. Edit it to change the category.')});
 /* quantity and note appear once there is something to add them to */
 const more=()=>$('#more').hidden=!['#new','#qty','#note'].some(k=>$(k).value);
 $('#adder').addEventListener('input',more);
 /* categories, date and quantity stay out of sight until an item is being added */
 $('#new').addEventListener('focus',()=>$('#adder').classList.add('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden)$('#adder').classList.remove('open')});
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;try{mem.set('shopping-list-cat',cat)}catch{}
-  document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden){$('#adder').classList.remove('open');chosen='';setCat('')}});
+/* no category to start with. A name used before brings its category back, a tapped one stays until the add box closes, and an item with none goes under Other */
+const setCat=c=>{cat=c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x.dataset.c===c))};
+$('#new').addEventListener('input',e=>{const n=e.target.value.trim().toLowerCase(),l=items().filter(i=>i.name.toLowerCase()===n).sort((x,y)=>!!x.done-!!y.done||y.at-x.at)[0];setCat(n&&l?l.cat:chosen)});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){chosen=b.dataset.c===cat?'':b.dataset.c;setCat(chosen)}});
 /* every status change is dated in the item's log; moving a bought item back takes the bought entry out */
 const act={
   buy:i=>set(i,{done:true,log:[...i.log,{t:today(),s:'bought'}]},'marked bought'),
