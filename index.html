@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.6.2';
+const RELEASE='1.6.3';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -259,34 +259,38 @@ const listText=()=>['Shopping list',...toSend().map((b,n)=>[...(b.due&&!n?['Toda
 const mix=(a,b,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=h(a),y=h(b);return'rgb('+x.map((v,i)=>Math.round(v*p+y[i]*(1-p))).join()+')'};
 const pictures=async(blocks,count,date)=>{
   const W=540,P=20,INK='#251a29',T='Gabarito,sans-serif',B='Figtree,sans-serif';
-  await Promise.all(['700 40px '+T,'500 21px '+B,'600 21px '+B].map(f=>document.fonts.load(f).catch(()=>{})));
+  await Promise.all(['700 32px '+T,'400 17px '+B,'500 21px '+B,'600 21px '+B].map(f=>document.fonts.load(f).catch(()=>{})));
   const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=1;
   const wrap=(t,font,w)=>{g.font=font;const out=[];let l='';for(let word of t.split(/\s+/)){while(g.measureText(word).width>w){let n=word.length;while(g.measureText(word.slice(0,n)).width>w)n--;if(l){out.push(l);l=''}out.push(word.slice(0,n));word=word.slice(n)}const n=l?l+' '+word:word;if(g.measureText(n).width>w){out.push(l);l=word}else l=n}if(l)out.push(l);return out};
   const icon=(svg,col)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`)});
-  const X=P+62,R=W-P-20;
-  for(const b of blocks){b.img=await icon(b.icon,b.colour);for(const i of b.items){g.font='600 21px '+B;const q=i.qty?g.measureText(i.qty).width+14:0;i.l=wrap(i.name,'500 21px '+B,R-X-q);i.n=[i.note,i.tail].filter(Boolean).flatMap(t=>wrap(t,'400 17px '+B,R-X));i.h=22+i.l.length*27+i.n.length*22}}
+  const X=P+48,R=W-P-16;
+  for(const b of blocks){b.img=await icon(b.icon,b.colour);for(const i of b.items){g.font='600 21px '+B;const q=i.qty?g.measureText(i.qty).width+8:0;g.font='500 17px '+B;const d=i.tail?g.measureText(i.tail).width+14:0;
+    i.l=wrap(i.name,'500 21px '+B,R-X-q-d);i.w=g.measureText(i.l.at(-1)).width;
+    /* a short note stays on the item's own line */
+    g.font='400 17px '+B;i.beside=!!i.note&&i.w+q+12+g.measureText(i.note).width<=R-X-d;i.n=i.note&&!i.beside?wrap(i.note,'400 17px '+B,R-X):[];i.h=11+i.l.length*26+i.n.length*21}}
   /* share the items out over pages of at most this height; a category that runs over is named again on the next page */
   const split=max=>{const pages=[];let page;for(const b of blocks){let part;for(const i of b.items){
-      if(!page||page.y+(part?0:82)+i.h>max){pages.push(page={y:b.due?176:132,blocks:[]});part=null}
-      if(!part){page.blocks.push(part={...b,y:page.y,h:68,items:[]});page.y+=82}
+      if(!page||page.y+(part?0:52)+i.h>max){pages.push(page={y:b.due?126:88,blocks:[]});part=null}
+      if(!part){page.blocks.push(part={...b,y:page.y,h:42,items:[]});page.y+=52}
       part.items.push(i);part.h+=i.h;page.y+=i.h}}return pages};
   /* as few pages as possible, then as even as possible */
-  let max=1160,pages=split(max);while(pages.length>1&&max>500&&split(max-20).length===pages.length)max-=20;pages=split(max);
+  let max=1160,pages=split(max);while(pages.length>1&&max>400&&split(max-20).length===pages.length)max-=20;pages=split(max);
   const files=[];for(const[n,{y,blocks}]of pages.entries()){
   const H=y+8,many=pages.length>1;c.width=W*2;c.height=H*2;g.scale(2,2);g.textBaseline='alphabetic';
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  g.fillStyle='#43204a';g.beginPath();g.roundRect(0,0,W,112,[0,0,30,30]);g.fill();
-  g.fillStyle='#fff';g.font='700 40px '+T;g.fillText('Shopping list',P+4,70);
-  g.textAlign='right';g.font='600 21px '+B;g.fillStyle='#ffd94a';g.fillText(count,W-P-4,55);g.font='500 18px '+B;g.fillStyle='#e4d5e7';g.fillText(many?`Picture ${n+1} of ${pages.length}`:date,W-P-4,82);g.textAlign='left';
-  if(blocks[0].due){g.fillStyle=INK;g.font='700 30px '+T;g.fillText('Today',P+4,160)}
+  g.fillStyle='#43204a';g.beginPath();g.roundRect(0,0,W,76,[0,0,24,24]);g.fill();
+  g.fillStyle='#fff';g.font='700 32px '+T;g.fillText('Shopping list',P+2,49);
+  g.textAlign='right';g.font='600 21px '+B;g.fillStyle='#ffd94a';g.fillText(count,W-P-2,35);g.font='500 17px '+B;g.fillStyle='#e4d5e7';g.fillText(many?`Picture ${n+1} of ${pages.length}`:date,W-P-2,58);g.textAlign='left';
+  if(blocks[0].due){g.fillStyle=INK;g.font='700 25px '+T;g.fillText('Today',P+2,114)}
   for(const b of blocks){const edge=mix(b.colour,'#1b0f20',.62);
-    g.save();g.beginPath();g.roundRect(P,b.y,W-2*P,b.h,28);g.clip();g.fillStyle=mix(b.colour,'#ffffff',.17);g.fillRect(P,b.y,W-2*P,b.h);g.globalAlpha=.32;g.drawImage(b.img,W-P-122,b.y-32,104,104);g.restore();
-    g.fillStyle=edge;g.font='700 27px '+T;g.fillText(b.label,P+20,b.y+42);let t=b.y+62;
+    g.save();g.beginPath();g.roundRect(P,b.y,W-2*P,b.h,20);g.clip();g.fillStyle=mix(b.colour,'#ffffff',.17);g.fillRect(P,b.y,W-2*P,b.h);g.globalAlpha=.32;g.drawImage(b.img,W-P-76,b.y-17,60,60);g.restore();
+    g.fillStyle=edge;g.font='700 22px '+T;g.fillText(b.label,P+16,b.y+28);let t=b.y+38;
     b.items.forEach((i,k)=>{if(k){g.fillStyle=mix(b.colour,'#ffffff',.38);g.fillRect(P,t,W-2*P,1)}
-      g.beginPath();g.arc(P+34,t+i.h/2,13,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2.2;g.strokeStyle=b.colour;g.stroke();
-      let v=t+32;g.fillStyle=INK;g.font='500 21px '+B;for(const l of i.l){g.fillText(l,X,v);v+=27}
-      if(i.qty){const w=(g.measureText(i.l.at(-1)).width);g.fillStyle=edge;g.font='600 21px '+B;g.fillText(i.qty,X+w+8,v-27)}
-      g.fillStyle=edge;g.font='400 17px '+B;v-=3;for(const l of i.n){g.fillText(l,X,v);v+=22}t+=i.h})}
+      g.beginPath();g.arc(P+27,t+18.5,10,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle=b.colour;g.stroke();
+      let v=t+26,x=X+i.w;g.fillStyle=INK;g.font='500 21px '+B;for(const l of i.l){g.fillText(l,X,v);v+=26}
+      g.fillStyle=edge;if(i.qty){g.font='600 21px '+B;g.fillText(i.qty,x+8,v-26);x+=8+g.measureText(i.qty).width}
+      if(i.tail){g.font='500 17px '+B;g.textAlign='right';g.fillText(i.tail,R,t+26);g.textAlign='left'}
+      g.font='400 17px '+B;if(i.beside)g.fillText(i.note,x+12,v-26);v-=4;for(const l of i.n){g.fillText(l,X,v);v+=21}t+=i.h})}
   const f=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!f)throw Error('no picture');files.push(new File([f],`shopping-list${many?'-'+(n+1):''}.png`,{type:'image/png'}))}
   return files};
 const listPictures=async()=>{const b=toSend().map(b=>({...b,icon:I[b.icon],items:b.items.map(i=>({...i,qty:i.qty&&(times(i.qty)?'× ':'')+i.qty}))})),n=b.reduce((n,b)=>n+b.items.length,0);
