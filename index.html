@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.6.1';
+const RELEASE='1.6.2';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -252,9 +252,9 @@ const clear=l=>{l.forEach(i=>write(i.id,{...body(i),gone:true}));toast(l.length>
 /* what is left to buy, as text and picture both show it: the categories due now, then Later */
 const dlg=$('#dlg');
 const toSend=()=>{const a=items().filter(i=>!i.gone&&!i.done).sort((x,y)=>x.plan.localeCompare(y.plan)||x.at-y.at),known=k=>CATS.some(c=>c[0]===k)?k:'other',now=a.filter(i=>i.plan<=today()),later=a.filter(i=>i.plan>today());
-  return[...CATS.map(([k,label,icon,colour])=>({label,icon,colour,items:now.filter(i=>known(i.cat)===k)})),{label:'Later',icon:'calendar-days',colour:'#7a7280',items:later.map(i=>({...i,tail:day(i.plan)}))}].filter(b=>b.items.length)};
+  return[...CATS.map(([k,label,icon,colour])=>({label,icon,colour,due:true,items:now.filter(i=>known(i.cat)===k)})),{label:'Later',icon:'calendar-days',colour:'#7a7280',items:later.map(i=>({...i,tail:day(i.plan)}))}].filter(b=>b.items.length)};
 const times=q=>/^\d+$/.test(q);
-const listText=()=>['Shopping list',...toSend().map(b=>[b.label,...b.items.map(i=>`• ${i.name}${i.qty?(times(i.qty)?' × ':', ')+i.qty:''}${i.note?` (${i.note})`:''}${i.tail?`, ${i.tail}`:''}`)].join('\n'))].join('\n\n');
+const listText=()=>['Shopping list',...toSend().map((b,n)=>[...(b.due&&!n?['Today\n']:[]),b.label,...b.items.map(i=>`• ${i.name}${i.qty?(times(i.qty)?' × ':', ')+i.qty:''}${i.note?` (${i.note})`:''}${i.tail?`, ${i.tail}`:''}`)].join('\n'))].join('\n\n');
 /* the pictures: drawn in the light colours at twice the size. A long list becomes several, each no taller than a phone screen, so that chat apps don't shrink the words */
 const mix=(a,b,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=h(a),y=h(b);return'rgb('+x.map((v,i)=>Math.round(v*p+y[i]*(1-p))).join()+')'};
 const pictures=async(blocks,count,date)=>{
@@ -267,7 +267,7 @@ const pictures=async(blocks,count,date)=>{
   for(const b of blocks){b.img=await icon(b.icon,b.colour);for(const i of b.items){g.font='600 21px '+B;const q=i.qty?g.measureText(i.qty).width+14:0;i.l=wrap(i.name,'500 21px '+B,R-X-q);i.n=[i.note,i.tail].filter(Boolean).flatMap(t=>wrap(t,'400 17px '+B,R-X));i.h=22+i.l.length*27+i.n.length*22}}
   /* share the items out over pages of at most this height; a category that runs over is named again on the next page */
   const split=max=>{const pages=[];let page;for(const b of blocks){let part;for(const i of b.items){
-      if(!page||page.y+(part?0:82)+i.h>max){pages.push(page={y:132,blocks:[]});part=null}
+      if(!page||page.y+(part?0:82)+i.h>max){pages.push(page={y:b.due?176:132,blocks:[]});part=null}
       if(!part){page.blocks.push(part={...b,y:page.y,h:68,items:[]});page.y+=82}
       part.items.push(i);part.h+=i.h;page.y+=i.h}}return pages};
   /* as few pages as possible, then as even as possible */
@@ -278,6 +278,7 @@ const pictures=async(blocks,count,date)=>{
   g.fillStyle='#43204a';g.beginPath();g.roundRect(0,0,W,112,[0,0,30,30]);g.fill();
   g.fillStyle='#fff';g.font='700 40px '+T;g.fillText('Shopping list',P+4,70);
   g.textAlign='right';g.font='600 21px '+B;g.fillStyle='#ffd94a';g.fillText(count,W-P-4,55);g.font='500 18px '+B;g.fillStyle='#e4d5e7';g.fillText(many?`Picture ${n+1} of ${pages.length}`:date,W-P-4,82);g.textAlign='left';
+  if(blocks[0].due){g.fillStyle=INK;g.font='700 30px '+T;g.fillText('Today',P+4,160)}
   for(const b of blocks){const edge=mix(b.colour,'#1b0f20',.62);
     g.save();g.beginPath();g.roundRect(P,b.y,W-2*P,b.h,28);g.clip();g.fillStyle=mix(b.colour,'#ffffff',.17);g.fillRect(P,b.y,W-2*P,b.h);g.globalAlpha=.32;g.drawImage(b.img,W-P-122,b.y-32,104,104);g.restore();
     g.fillStyle=edge;g.font='700 27px '+T;g.fillText(b.label,P+20,b.y+42);let t=b.y+62;
