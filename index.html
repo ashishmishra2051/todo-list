@@ -24,7 +24,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px}main :focus-visible{outline-color:var(--plum2)}
 header{background:var(--plum);color:#fff;padding:22px 16px 16px;border-radius:0 0 26px 26px}
 header>*,main,#editor{max-width:760px;margin-inline:auto}
-.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}h1{font-size:clamp(25px,7.4vw,32px)}#n{white-space:nowrap}.t span{color:#e4d5e7}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}h1{font-size:clamp(25px,7.4vw,32px)}#n{white-space:nowrap;margin-left:auto}#send{align-self:center;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center;color:var(--lemon);flex:none}.t span{color:#e4d5e7}
 form{display:flex;gap:8px}
 #new{flex:1;height:54px;border:0;border-radius:15px;background:#fff;color:var(--dark);padding:0 16px;font-size:18px}#new::placeholder{color:#6f6474;opacity:1}
 #add{width:54px;height:54px;border-radius:15px;background:var(--lemon);color:var(--dark);display:grid;place-items:center;flex:none}#add svg{width:26px;height:26px}
@@ -34,7 +34,7 @@ form{display:flex;gap:8px}
 .tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
 .day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input,dialog select{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
-main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats),#adder.open #hint{display:none}#hint{margin:8px 2px 0;font-size:14px;color:#e4d5e7}
+main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats){display:none}#hint{margin:8px 2px 0;font-size:14px;color:#e4d5e7}
 section{margin-bottom:20px}
 h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
@@ -107,10 +107,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 .notes,.r,#editor{--card:light-dark(#f3eef5,#241c27)}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
-<header><div class="t"><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></div>
+<header><div class="t"><h1>Shopping list</h1><span id="n" aria-live="polite"></span><button id="send" aria-label="Send the list" hidden></button></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></div>
 <div id="adder">
-<form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="80" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
-<p id="hint">Start typing to choose a category and date</p>
+<form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="600" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
+<p id="hint" aria-live="polite"></p>
 <div class="more" id="more" hidden><input form="f" id="qty" placeholder="Quantity" aria-label="Quantity" maxlength="20" autocomplete="off" enterkeyhint="done"><input form="f" id="note" placeholder="Note, if any" aria-label="Note" maxlength="120" autocomplete="off" enterkeyhint="done"></div>
 <div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
 <div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.4.0';
+const RELEASE='1.5.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -142,6 +142,7 @@ const I={
 "heading":` <path d="M6 12h12" /> <path d="M6 20V4" /> <path d="M18 20V4" />`,
 "bold":` <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />`,
 "ellipsis":` <circle cx="5" cy="12" r="1" /> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" />`,
+"share":` <path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />`,
 "bell":` <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />`,
 "pin":` <path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />`,
 "x":` <path d="M18 6 6 18" /> <path d="m6 6 12 12" />`,
@@ -235,6 +236,7 @@ const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;i
 const show=v=>{closeNote();opened=null;view=v;draw();scrollTo(0,0)};
 const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
+  $('#send').hidden=view!=='list'||!left;
   if(view==='notes')return drawNotes();
   $('#n').textContent=a.length?left?left+' to buy':'All bought':'';
   if(view==='hist')return history();
@@ -246,6 +248,14 @@ const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="butto
 const remove=l=>{l.forEach(i=>write(i.id,null));toast(l[0].name+' removed',()=>l.forEach(i=>write(i.id,body(i))))};
 
 const clear=l=>{l.forEach(i=>write(i.id,{...body(i),gone:true}));toast(l.length>1?l.length+' items moved to History':l[0].name+' moved to History',()=>l.forEach(i=>write(i.id,body(i))))};
+/* what is left to buy as plain text, for WhatsApp or a message */
+const listText=()=>{const a=items().filter(i=>!i.gone&&!i.done).sort((x,y)=>x.plan.localeCompare(y.plan)||x.at-y.at),known=k=>CATS.some(c=>c[0]===k)?k:'other';
+  const line=(i,date)=>`• ${i.name}${i.qty?(/^\d+$/.test(i.qty)?' × ':', ')+i.qty:''}${i.note?` (${i.note})`:''}${date?`, ${day(i.plan)}`:''}`,now=a.filter(i=>i.plan<=today()),later=a.filter(i=>i.plan>today());
+  return['Shopping list',...CATS.map(([k,l])=>{const g=now.filter(i=>known(i.cat)===k);return g.length&&[l,...g.map(i=>line(i))].join('\n')}),later.length&&['Later',...later.map(i=>line(i,true))].join('\n')].filter(Boolean).join('\n\n')};
+$('#send').innerHTML=ic('share');
+$('#send').onclick=async()=>{const text=listText();
+  if(navigator.share)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('List copied. Paste it into a message.')}catch{toast('The list could not be sent from this browser.')}};
 /* postpone: the old date stays in the item's log */
 const dlg=$('#dlg');let moving;
 const move=d=>{const i=items().find(x=>x.id===moving);if(!isDate(d)||d<today())return $('#to').focus();dlg.close();if(!i||d===i.plan&&status(i)!=='notfound')return;const s=d>i.plan||d>today()&&status(i)==='notfound'?'postponed':'moved';
@@ -306,18 +316,26 @@ $('#list').addEventListener('click',e=>{const d=e.target.closest('[data-note],[d
   if(d.ok){const n=readNotes()[d.ok];keep(d.ok,{...n,remind:''});draw();toast('Reminder done. The note is still in Notes.',()=>{keep(d.ok,n);draw()})}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
-$('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=b.value.trim();if(!name)return b.focus();
-  const none=!cat,i={name,cat:cat||'other',qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=items().find(x=>!x.done&&same(none?{...i,cat:x.cat}:i,x));
+/* "milk, eggs, bread" is three items; an amount after a comma, as in "rice, 5 kg", belongs to the item before it */
+const AMOUNT=/^[x×]?\s*\d+([.\/]\d+)?\s*(kg|g|gm|lbs?|oz|l|ml|litres?|liters?|packs?|pcs|dozen|bags?|box(es)?|bottles?|cans?)?$/i;
+const typed=()=>$('#new').value.split(/[,;\n]/).map(t=>t.trim()).filter(Boolean).reduce((l,t)=>{if(l.length&&!l.at(-1).qty&&AMOUNT.test(t))l.at(-1).qty=t.replace(/^[x×]\s*/i,'').slice(0,20);else l.push({name:t.slice(0,80),qty:'',note:''});return l},[]);
+const more=()=>{const n=typed().length,some=['#new','#qty','#note'].some(k=>$(k).value),open=$('#adder').classList.contains('open');$('#more').hidden=!some||n>1;
+  $('#hint').hidden=open&&some&&n<2;$('#hint').textContent=!open?'Start typing to choose a category and date':n>1?`Adds ${n} items`:'Add several at once with commas: milk, eggs, bread'};
+$('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),l=typed(),many=l.length>1,none=!cat;if(!l.length)return b.focus();
+  if(!many){l[0].qty=$('#qty').value.trim()||l[0].qty;l[0].note=$('#note').value.trim()}
+  const date=picked?$('#date').value:today(),made=[];let had=0;
   ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();
-  if(old&&i.qty&&i.qty!==old.qty)return set(old,{qty:i.qty},'was on your list, so its quantity was changed');
-  if(old)return toast(old.name+' is already on your list');
-  create(i,picked?$('#date').value:today());if(none)toast(name+' is under Other. Edit it to change the category.')});
-/* quantity and note appear once there is something to add them to */
-const more=()=>$('#more').hidden=!['#new','#qty','#note'].some(k=>$(k).value);
-$('#adder').addEventListener('input',more);
+  for(const x of l){const i={...x,cat:cat||'other'},old=items().find(o=>!o.done&&same(none?{...i,cat:o.cat}:i,o));
+    if(!old)made.push(create(i,date));else if(many)had++;
+    else return i.qty&&i.qty!==old.qty?set(old,{qty:i.qty},'was on your list, so its quantity was changed'):toast(old.name+' is already on your list')}
+  if(many)toast(made.length?`${made.length} ${made.length>1?'items':'item'} added${none?' under Other':''}${had?`, ${had} already on your list`:''}`:'Those are already on your list',made.length?()=>made.forEach(id=>write(id,null)):undefined);
+  else if(none)toast(l[0].name+' is under Other. Edit it to change the category.')});
+/* a pasted list keeps its lines apart */
+$('#new').addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain');if(!/\n/.test(t.trim()))return;e.preventDefault();e.target.setRangeText(t.trim().split(/\s*\n\s*/).map(x=>x.replace(/^([-*•]|\d+[.)])\s+/,'')).filter(Boolean).join(', '),e.target.selectionStart,e.target.selectionEnd,'end');more()});
+$('#adder').addEventListener('input',more);more();
 /* categories, date and quantity stay out of sight until an item is being added */
-$('#new').addEventListener('focus',()=>$('#adder').classList.add('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden){$('#adder').classList.remove('open');setCat('')}});
+$('#new').addEventListener('focus',()=>{$('#adder').classList.add('open');more()});
+document.addEventListener('click',e=>{if(!e.target.closest('header,#toast')&&!['#new','#qty','#note'].some(k=>$(k).value)){$('#adder').classList.remove('open');setCat('');more()}});
 /* no category to start with. A tapped one stays until the add box closes, and an item with none goes under Other */
 const setCat=c=>{cat=c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x.dataset.c===c))};
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCat(b.dataset.c===cat?'':b.dataset.c)});
