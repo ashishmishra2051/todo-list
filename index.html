@@ -123,19 +123,29 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 .big i{width:38px;height:38px;flex:none;border-radius:50%;border:2.5px solid var(--k);background:var(--bg);display:grid;place-items:center;color:var(--card)}.big i svg{width:23px;height:23px;stroke-width:3.2;opacity:0}
 .big.got{opacity:.45;transform:translateX(14px)}.big.got i{background:var(--ok);border-color:var(--ok)}.big.got i svg{opacity:1}
 .big .miss{flex:none;min-height:48px;padding:0 16px 0 10px;font-size:15px;font-weight:600;color:var(--e)}
-#shop h2{margin:28px 2px 10px;font-size:21px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border-radius:99px;background:light-dark(#f3eef5,#241c27);font-weight:500;text-align:left;overflow-wrap:anywhere}.chips svg{width:17px;height:17px;stroke-width:3;color:var(--c)}
+#shop .when{display:flex;align-items:center}#shop h2{margin:28px 2px 10px;font-size:21px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border-radius:99px;background:light-dark(#f3eef5,#241c27);font-weight:500;text-align:left;overflow-wrap:anywhere}.chips svg{width:17px;height:17px;stroke-width:3;color:var(--c)}
 .end{text-align:center;padding:30px 0 6px}.end .ring{width:132px!important;height:132px!important;margin:0 auto 20px;stroke-width:5!important}.end .ring .off{stroke:light-dark(#eee6f0,#3b323f)}.end .ring .on,.end .ring path{stroke:var(--ok)}.end h2{font-size:32px!important;margin:0 0 6px!important}.end p{margin:0;color:var(--mute);font-size:18px}
 .do{display:block;width:100%;min-height:58px;margin-top:12px;border-radius:16px;font-weight:700;font-size:18px;background:light-dark(#f3eef5,#241c27)}.do.main{background:var(--lemon);color:var(--dark)}
 @media(prefers-reduced-motion:reduce){.big,.ring .on{transition:none}}
+
+/* ---- adding: type, then tap a category ---- */
+#add{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#adder:not(.open) :is(#opts,#cats,#more){display:none!important}
+#opts{display:flex;gap:6px;margin-top:10px}.chip{position:relative;flex:none;min-height:40px;padding:0 13px;border-radius:99px;background:var(--plum2);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;white-space:nowrap}.chip[aria-pressed=true],.chip.on{background:#fff;color:var(--dark);font-weight:600}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;cursor:pointer}.chip:focus-within{outline:3px solid var(--lemon);outline-offset:2px}#x-more{margin-left:auto}@media(max-width:374px){#opts{gap:4px}.chip{padding:0 9px;font-size:13.5px}}
+#hint{min-height:24px;display:flex;align-items:center;gap:8px;font-size:15px;margin:10px 2px 0}#adder.open #hint{font-size:16px;font-weight:600;color:#fff;min-height:36px;margin-top:8px}#hint span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hint svg{width:20px;height:20px;stroke-width:3;color:var(--lemon)}#hint button{min-height:36px;padding:0 6px;color:var(--lemon);font-weight:700}
+#cats{margin-top:4px;gap:6px}#adder #cats button{font-size:12.5px}@media(max-width:374px){#cats{gap:4px}#adder #cats button{font-size:11.5px;letter-spacing:-.01em}}#cats button{background:color-mix(in srgb,var(--k) 20%,#fff);color:color-mix(in srgb,var(--k) 55%,#1b0f20);font-weight:600;transition:opacity .15s,transform .1s}#cats button:active{transform:scale(.94)}#adder.idle #cats button{opacity:.45}
+/* ---- Shopping mode: what is planned for later, folded away ---- */
+.fold{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin-top:22px;padding:0 18px;border-radius:18px;background:light-dark(#f3eef5,#241c27);font:700 20px Gabarito,sans-serif;text-align:left}.fold small{flex:1;font:500 15px Figtree,sans-serif}.fold svg{transition:transform .2s;color:var(--mute)}.fold[aria-expanded=true] svg{transform:rotate(180deg)}.fold+.later{margin-top:10px}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
 <header><div class="t"><svg id="ring" viewBox="0 0 60 60" aria-hidden="true" hidden><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100"/><path d="m21 31 6 6 12-13"/><text x="30" y="37.5"></text></svg><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><button id="send" aria-label="Send the list" hidden></button></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="600" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
-<p id="hint" aria-live="polite"></p>
+<div id="opts"><button type="button" class="chip" data-plan="0">Today</button><button type="button" class="chip" data-plan="1">Tomorrow</button><label class="chip" id="other"><span>Other date</span><input type="date" id="date" aria-label="Other date"></label><button type="button" class="chip" id="x-more" aria-expanded="false" aria-controls="more">Details</button></div>
 <div class="more" id="more" hidden><input form="f" id="qty" placeholder="Quantity" aria-label="Quantity" maxlength="20" autocomplete="off" enterkeyhint="done"><input form="f" id="note" placeholder="Note, if any" aria-label="Note" maxlength="120" autocomplete="off" enterkeyhint="done"></div>
-<div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
-<div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
+<p id="hint" aria-live="polite"></p>
+<div id="cats" role="group" aria-label="Add to a category"></div></div></header>
 <main id="list"></main>
 <div id="editor" hidden>
 <div class="bar"><button id="n-pin" aria-pressed="false"></button><button id="n-del"></button><button id="n-done" class="go">Done</button></div>
@@ -152,7 +162,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.8.0';
+const RELEASE='1.9.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -182,6 +192,7 @@ const I={
 "tag":` <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />`,
 "history":` <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" />`,
 "sticky-note":` <path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z" /> <path d="M15 3v6h6" /> <path d="M8 13h8" /> <path d="M8 17h5" />`,
+"chevron-down":` <path d="m6 9 6 6 6-6" />`,
 "check":` <path d="M20 6 9 17l-5-5" />`,
 "search-x":` <path d="m13.5 8.5-5 5" /> <path d="m8.5 8.5 5 5" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" />`,
 "rotate-ccw":` <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" />`,
@@ -261,19 +272,20 @@ const saveNote=v=>{Object.assign(writing.now,v);keep(writing.id,writing.now.text
 const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;if(was&&!now.text.trim())toast('Empty note deleted',()=>{keep(id,was);draw()})};
 const show=v=>{closeNote();opened=null;view=v;draw();scrollTo(0,0)};
 /* ---- Shopping mode: only what is due today, in rows big enough to tap while walking ---- */
-let shopping=false,lock=null;
-const todays=()=>items().filter(i=>!i.gone&&i.plan<=today()).sort((x,y)=>x.at-y.at);
+let shopping=false,lock=null,later=false;
+const todays=()=>items().filter(i=>!i.gone&&(i.plan<=today()||i.done)).sort((x,y)=>x.at-y.at);
 const ringArt=(part,mid)=>`<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100" style="stroke-dasharray:${part*100} 100;opacity:${part?1:0}"/>${mid?`<text x="30" y="37.5">${mid}</text>`:'<path d="m21 31 6 6 12-13"/>'}</svg>`;
 /* keeps the screen on; iPhone allows it for home screen apps from iOS 18.4. It ends whenever the page is hidden, so ask again on coming back */
 const wake=async()=>{try{if(shopping&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch{lock=null}};
 const chips=(l,icon,c,a,say)=>`<div class="chips" style="--c:var(${c})">${l.map(i=>`<button data-do="${a}" data-id="${i.id}" aria-label="${say(esc(i.name))}">${ic(icon)}${esc(i.name)}</button>`).join('')}</div>`;
 const drawShop=()=>{const el=$('#shop');if(!shopping)return;const all=todays(),got=all.filter(i=>i.done),miss=all.filter(i=>status(i)==='notfound'),left=all.filter(i=>!i.done&&status(i)!=='notfound'),part=all.length?(got.length+miss.length)/all.length:1;
-  const row=i=>`<li class="big" id="b-${i.id}"><button class="get" data-do="get" data-id="${i.id}" aria-label="Got ${esc(i.name)}"><i>${ic('check')}</i><span><b>${esc(i.name)}</b>${i.qty?`<em>${/^\d+$/.test(i.qty)?'× ':''}${esc(i.qty)}</em>`:''}${i.note?`<small>${esc(i.note)}</small>`:''}</span></button><button class="miss" data-do="miss" data-id="${i.id}" aria-label="${esc(i.name)} not found">Not found</button></li>`;
-  const known=k=>CATS.some(c=>c[0]===k)?k:'other',list=CATS.map(([k,l,icon,c])=>{const g=left.filter(i=>known(i.cat)===k);return g.length?`<section style="--k:${c}"><h3>${ic(icon)}${l}</h3><ul>${g.map(row).join('')}</ul></section>`:''}).join('');
+  const row=(i,ahead)=>`<li class="big" id="b-${i.id}"><button class="get" data-do="get" data-id="${i.id}" aria-label="Got ${esc(i.name)}"><i>${ic('check')}</i><span><b>${esc(i.name)}</b>${i.qty?`<em>${/^\d+$/.test(i.qty)?'× ':''}${esc(i.qty)}</em>`:''}${i.note?`<small>${esc(i.note)}</small>`:''}</span></button>${ahead===true?`<span class="miss when">${near(i.plan)}</span>`:`<button class="miss" data-do="miss" data-id="${i.id}" aria-label="${esc(i.name)} not found">Not found</button>`}</li>`;
+  const known=k=>CATS.some(c=>c[0]===k)?k:'other',blocks=(a,ahead)=>CATS.map(([k,l,icon,c])=>{const g=a.filter(i=>known(i.cat)===k);return g.length?`<section style="--k:${c}"><h3>${ic(icon)}${l}</h3><ul>${g.map(i=>row(i,ahead)).join('')}</ul></section>`:''}).join(''),list=blocks(left);
+  const next=items().filter(i=>!i.gone&&!i.done&&i.plan>today()).sort((x,y)=>x.plan.localeCompare(y.plan)||x.at-y.at),fold=next.length?`<button class="fold" data-do="later" aria-expanded="${later}">Later (${next.length})<small>${later?'Tap one to buy it early':'Not needed today'}</small>${ic('chevron-down')}</button>${later?`<div class="later">${blocks(next,true)}</div>`:''}`:'';
   const basket=got.length?`<h2>In your basket</h2>${chips(got,'check','--ok','back',n=>`Put ${n} back on the list`)}`:'',missed=miss.length?`<h2>Not found</h2>${chips(miss,'x','--miss','retry',n=>`Look for ${n} again`)}`:'';
   const top=`<div class="top"><div>${left.length?ringArt(part,left.length):''}<p>${left.length?'Shopping':'All done'}<small>${got.length} of ${all.length} in your basket</small></p><button class="stop" data-do="stop">${left.length?'Stop':'Close'}</button></div></div>`;
-  const y=el.scrollTop;el.innerHTML=top+`<main>${left.length?list+missed+basket:`<div class="end">${ringArt(1,'')}<h2>${miss.length?`You got ${got.length} of ${all.length}`:'You got everything'}</h2><p>${miss.length?'What wasn’t there can wait for tomorrow.':'Nothing left to look for today.'}</p></div>${missed}${miss.length?`<button class="do" data-do="tomorrow">Try ${miss.length>1?`these ${miss.length}`:'this'} again tomorrow</button>`:''}<button class="do main" data-do="finish">Finish shopping</button>${basket}`}</main>`;el.scrollTop=y};
-const mode=on=>{shopping=on;opened=null;$('#shop').hidden=!on;document.documentElement.classList.toggle('shopping',on);for(const e of document.querySelectorAll('header,#list,.tabs'))e.inert=on;if(on){$('#toast').hidden=true;$('#shop').scrollTop=0;drawShop();$('#shop .stop').focus({preventScroll:true});wake()}else{lock?.release().catch(()=>{});lock=null;draw();scrollTo(0,0)}};
+  const y=el.scrollTop;el.innerHTML=top+`<main>${left.length?list+missed+basket+fold:`<div class="end">${ringArt(1,'')}<h2>${miss.length?`You got ${got.length} of ${all.length}`:'You got everything'}</h2><p>${miss.length?'What wasn’t there can wait for tomorrow.':'Nothing left to look for today.'}</p></div>${missed}${miss.length?`<button class="do" data-do="tomorrow">Try ${miss.length>1?`these ${miss.length}`:'this'} again tomorrow</button>`:''}<button class="do main" data-do="finish">Finish shopping</button>${basket}${fold}`}</main>`;el.scrollTop=y};
+const mode=on=>{shopping=on;later=false;opened=null;$('#shop').hidden=!on;document.documentElement.classList.toggle('shopping',on);for(const e of document.querySelectorAll('header,#list,.tabs'))e.inert=on;if(on){$('#toast').hidden=true;$('#shop').scrollTop=0;drawShop();$('#shop .stop').focus({preventScroll:true});wake()}else{lock?.release().catch(()=>{});lock=null;draw();scrollTo(0,0)}};
 const TITLE=$('h1').textContent;
 const ring=(all,left)=>{const r=$('#ring'),t=r.querySelector('text'),on=r.querySelector('.on');r.toggleAttribute('hidden',!all);if(!all)return;t.textContent=left||'';t.style.fontSize=left>99?'18px':'';r.querySelector('path').style.display=left?'none':'';
   on.style.strokeDasharray=(all-left)/all*100+' 100';on.style.opacity=left<all?1:0};
@@ -287,7 +299,7 @@ const draw=()=>{drawShop();$('#adder').hidden=view!=='list';$('#editor').hidden=
   $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Tap the box above, type an item and pick its category.</div>`:`<div class="empty">Opening your list…</div>`):
   [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;const rem=t==='Today'?reminders(due):'';const h=`<h2>${t} <small>${n?n+' to buy':l.length?'All bought':'Nothing to buy'}</small></h2>`;return l.length||rem?`${t==='Today'&&n?`<div class="th">${h}<button id="start"><span>${ic('shopping-basket')}Start shopping</span></button></div>`:h}${rem}${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
   if(f)[...document.querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus()};
-const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="button" role="radio" aria-checked="${k===cat}" data-c="${k}">${ic(i)}${l}</button>`).join('');
+const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i,c])=>`<button type="button" style="--k:${c}" data-c="${k}">${ic(i)}${l}</button>`).join('');
 const remove=l=>{l.forEach(i=>write(i.id,null));toast(l[0].name+' removed',()=>l.forEach(i=>write(i.id,body(i))))};
 
 const clear=l=>{l.forEach(i=>write(i.id,{...body(i),gone:true}));toast(l.length>1?l.length+' items moved to History':l[0].name+' moved to History',()=>l.forEach(i=>write(i.id,body(i))))};
@@ -411,26 +423,30 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 /* "milk, eggs, bread" is three items; an amount after a comma, as in "rice, 5 kg", belongs to the item before it */
 const AMOUNT=/^[x×]?\s*\d+([.\/]\d+)?\s*(kg|g|gm|lbs?|oz|l|ml|litres?|liters?|packs?|pcs|dozen|bags?|box(es)?|bottles?|cans?)?$/i;
 const typed=()=>$('#new').value.split(/[,;\n]/).map(t=>t.trim()).filter(Boolean).reduce((l,t)=>{if(l.length&&!l.at(-1).qty&&AMOUNT.test(t))l.at(-1).qty=t.replace(/^[x×]\s*/i,'').slice(0,20);else l.push({name:t.slice(0,80),qty:'',note:''});return l},[]);
-const more=()=>{const n=typed().length,some=['#new','#qty','#note'].some(k=>$(k).value),open=$('#adder').classList.contains('open');$('#more').hidden=!some||n>1;
-  $('#hint').hidden=open&&some&&n<2;$('#hint').textContent=!open?'Start typing to choose a category and date':n>1?`Adds ${n} items`:'Add several at once with commas: milk, eggs, bread'};
+/* the line above the categories says what a tap will do, then what it did */
+let did=null,details=false;
+const more=()=>{const l=typed(),n=l.length,a=$('#adder');if(n){a.classList.add('open');did=null}const open=a.classList.contains('open');a.classList.toggle('idle',!n);$('#more').hidden=!details||n>1;$('#x-more').hidden=n>1;$('#x-more').setAttribute('aria-expanded',details);
+  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',$('#date').value===plus(+b.dataset.plan)));const o=picked&&$('#date').value!==plus(1);$('#other').classList.toggle('on',o);$('#other span').textContent=o?day($('#date').value):'Other date';
+  $('#hint').innerHTML=did?`${did.undo?ic('check'):''}<span>${esc(did.m)}</span>${did.undo?'<button type="button">Undo</button>':''}`:`<span>${!open?'Type an item, then tap its category':n>1?`Tap a category to add ${n} items`:n?`Tap a category to add ${esc(l[0].name)}`:'Type the next item'}</span>`};
+const tell=(m,undo)=>{did={m,undo};more()};
+$('#hint').addEventListener('click',e=>{if(e.target.closest('button')){did.undo();did=null;more();$('#new').focus()}});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='x-more')details=!details;else{picked=b.dataset.plan==='1';$('#date').value=plus(+b.dataset.plan)}more();if(b.id==='x-more'&&details)$('#qty').focus()});
+$('#date').addEventListener('click',e=>{try{e.target.showPicker?.()}catch{}});$('#date').addEventListener('change',()=>{more();$('#new').focus()});
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),l=typed(),many=l.length>1,none=!cat;if(!l.length)return b.focus();
   if(!many){l[0].qty=$('#qty').value.trim()||l[0].qty;l[0].note=$('#note').value.trim()}
-  const date=picked?$('#date').value:today(),made=[];let had=0;
-  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();
+  const date=picked?$('#date').value:today(),made=[],to=CATS.find(c=>c[0]===(cat||'other'))[1],on=date===today()?'':' for '+near(date);let had=0;
+  ['#new','#qty','#note'].forEach(k=>$(k).value='');details=false;b.focus();
   for(const x of l){const i={...x,cat:cat||'other'},old=items().find(o=>!o.done&&same(none?{...i,cat:o.cat}:i,o));
     if(!old)made.push(create(i,date));else if(many)had++;
-    else return i.qty&&i.qty!==old.qty?set(old,{qty:i.qty},'was on your list, so its quantity was changed'):toast(old.name+' is already on your list')}
-  if(many)toast(made.length?`${made.length} ${made.length>1?'items':'item'} added${none?' under Other':''}${had?`, ${had} already on your list`:''}`:'Those are already on your list',made.length?()=>made.forEach(id=>write(id,null)):undefined);
-  else if(none)toast(l[0].name+' is under Other. Edit it to change the category.')});
+    else{if(i.qty&&i.qty!==old.qty){write(old.id,{...body(old),qty:i.qty});return tell(`${old.name} was on your list. Quantity changed`,()=>write(old.id,body(old)))}return tell(old.name+' is already on your list')}}
+  tell(made.length?`${many?`${made.length} ${made.length>1?'items':'item'}`:l[0].name} added to ${to}${on}${had?`, ${had} already there`:''}`:'Those are already on your list',made.length?()=>made.forEach(id=>write(id,null)):undefined)});
 /* a pasted list keeps its lines apart */
 $('#new').addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain');if(!/\n/.test(t.trim()))return;e.preventDefault();e.target.setRangeText(t.trim().split(/\s*\n\s*/).map(x=>x.replace(/^([-*•]|\d+[.)])\s+/,'')).filter(Boolean).join(', '),e.target.selectionStart,e.target.selectionEnd,'end');more()});
 $('#adder').addEventListener('input',more);more();
 /* categories, date and quantity stay out of sight until an item is being added */
-$('#new').addEventListener('focus',()=>{$('#adder').classList.add('open');more()});
-document.addEventListener('click',e=>{if(!e.target.closest('header,#toast')&&!['#new','#qty','#note'].some(k=>$(k).value)){$('#adder').classList.remove('open');setCat('');more()}});
-/* no category to start with. A tapped one stays until the add box closes, and an item with none goes under Other */
-const setCat=c=>{cat=c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x.dataset.c===c))};
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCat(b.dataset.c===cat?'':b.dataset.c)});
+document.addEventListener('click',e=>{if(!e.target.closest('header,#toast')&&!['#new','#qty','#note'].some(k=>$(k).value)){$('#adder').classList.remove('open');did=null;details=false;picked=false;$('#date').value=today();more()}});
+/* a tap on a category adds what is typed there. The keyboard's Done key adds it under Other */
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('#f').requestSubmit();cat=''});
 /* every status change is dated in the item's log; moving a bought item back takes the bought entry out */
 const act={
   buy:i=>set(i,{done:true,log:[...i.log,{t:today(),s:'bought'}]},'marked bought'),
@@ -444,7 +460,7 @@ $('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(
 
 for(const[k,i]of[['list','shopping-basket'],['hist','history'],['notes','sticky-note']])$('#v-'+k).insertAdjacentHTML('afterbegin',ic(i));$('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
 $('#shop').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,i=items().find(x=>x.id===b.dataset.id);
-  if(a==='stop')mode(false);
+  if(a==='stop')mode(false);if(a==='later'){later=!later;drawShop()}
   if(a==='get'&&i){const li=b.closest('li');if(li.classList.contains('got'))return;li.classList.add('got');setTimeout(()=>act.buy(i),300)}
   if(a==='miss'&&i)act.miss(i);if((a==='back'||a==='retry')&&i)act[a](i);
   if(a==='tomorrow'){for(const x of todays().filter(x=>status(x)==='notfound'))write(x.id,{...body(x),plan:plus(1),log:[...x.log,{t:today(),s:'postponed',to:plus(1)}]});toast('Moved to tomorrow')}
