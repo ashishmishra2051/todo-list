@@ -24,17 +24,19 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px}main :focus-visible{outline-color:var(--plum2)}
 header{background:var(--plum);color:#fff;padding:22px 16px 16px;border-radius:0 0 26px 26px}
 header>*,main,#editor{max-width:760px;margin-inline:auto}
-.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}h1{font-size:clamp(25px,7.4vw,32px)}#n{white-space:nowrap;margin-left:auto}#send{align-self:center;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center;color:var(--lemon);flex:none}.t span{color:#e4d5e7}
+.t{display:flex;align-items:center;gap:14px;min-height:44px}.t>div{flex:1}h1{font-size:clamp(25px,7.4vw,30px);font-weight:800;letter-spacing:-.02em}#n{display:block;color:#e4d5e7;margin-top:2px}#n:empty{display:none}#send{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;color:var(--lemon);flex:none}
+/* how much of the list is bought, with the number left in the middle */
+#ring{width:60px;height:60px;stroke-width:6}#ring .on{stroke:var(--lemon);transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .4s}#ring .off{stroke:#6b4175}#ring path{stroke:var(--lemon);stroke-width:5}#ring text{font:800 22px Gabarito,sans-serif;fill:#fff;stroke:none;text-anchor:middle}@media(prefers-reduced-motion:reduce){#ring .on{transition:none}}
 form{display:flex;gap:8px}
 #new{flex:1;height:54px;border:0;border-radius:15px;background:#fff;color:var(--dark);padding:0 16px;font-size:18px}#new::placeholder{color:#6f6474;opacity:1}
 #add{width:54px;height:54px;border-radius:15px;background:var(--lemon);color:var(--dark);display:grid;place-items:center;flex:none}#add svg{width:26px;height:26px}
 #cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
 #cats button{min-height:60px;border-radius:13px;display:grid;place-items:center;align-content:center;gap:4px;font-size:13px;font-weight:500;color:#eee2f0}
 #cats [aria-checked=true]{background:#fff;color:var(--dark);font-weight:600}
-.tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
+.tabs{position:fixed;z-index:1;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:7px max(12px,50% - 240px) calc(9px + env(safe-area-inset-bottom));display:flex}.tabs button{flex:1;display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute);border-radius:14px}.tabs svg{width:24px;height:24px;box-sizing:content-box;padding:5px 20px;border-radius:99px}.tabs [aria-pressed=true]{color:var(--ink)}.tabs [aria-pressed=true] svg{background:var(--lemon);color:var(--dark)}
 .day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input,dialog select{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
-main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats){display:none}#hint{margin:8px 2px 0;font-size:14px;color:#e4d5e7}
+main,#editor{padding:20px 16px 110px}#adder{margin-top:16px}#adder:not(.open) :is(.day,#cats){display:none}#hint{margin:8px 2px 0;font-size:14px;color:#e4d5e7}
 section{margin-bottom:20px}
 h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
@@ -60,7 +62,7 @@ dialog label :is(input,select){background:var(--bg);color:var(--ink);color-schem
 dialog label select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 #clear{width:100%;min-height:50px;border-radius:15px;background:var(--card);font-weight:600}
 .empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{color:var(--ink);font-size:23px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
+#toast{position:fixed;z-index:2;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
 #toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding:8px 10px 8px 0}
 .new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:15px;background:var(--lemon);color:var(--dark);font-weight:700;margin-bottom:14px}
 .n{display:block;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere}.n b{font-weight:600}.n p{margin:2px 0 0;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.n .meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.meta svg{width:15px;height:15px}
@@ -107,7 +109,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 .notes,.r,#editor{--card:light-dark(#f3eef5,#241c27)}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
-<header><div class="t"><h1>Shopping list</h1><span id="n" aria-live="polite"></span><button id="send" aria-label="Send the list" hidden></button></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></div>
+<header><div class="t"><svg id="ring" viewBox="0 0 60 60" aria-hidden="true" hidden><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100"/><path d="m21 31 6 6 12-13"/><text x="30" y="37.5"></text></svg><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><button id="send" aria-label="Send the list" hidden></button></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="600" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
 <p id="hint" aria-live="polite"></p>
@@ -123,12 +125,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <div class="sw" id="colours" role="radiogroup" aria-label="Note colour"></div>
 <div class="day"><span id="when">Remind me on</span><input type="date" id="remind" aria-labelledby="when"><button class="x" id="n-clear" aria-label="Remove reminder" hidden></button></div></div>
 <footer id="version"></footer>
+<nav class="tabs" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></nav>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.6.3';
+const RELEASE='1.7.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -156,6 +159,8 @@ const I={
 "sofa":` <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" />`,
 "gift":` <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />`,
 "tag":` <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />`,
+"history":` <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" />`,
+"sticky-note":` <path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z" /> <path d="M15 3v6h6" /> <path d="M8 13h8" /> <path d="M8 17h5" />`,
 "check":` <path d="M20 6 9 17l-5-5" />`,
 "search-x":` <path d="m13.5 8.5-5 5" /> <path d="m8.5 8.5 5 5" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" />`,
 "rotate-ccw":` <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" />`,
@@ -234,11 +239,14 @@ const openNote=id=>{const was=readNotes()[id];writing={id:id||Date.now().toStrin
 const saveNote=v=>{Object.assign(writing.now,v);keep(writing.id,writing.now.text.trim()?writing.now:null)};
 const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;if(was&&!now.text.trim())toast('Empty note deleted',()=>{keep(id,was);draw()})};
 const show=v=>{closeNote();opened=null;view=v;draw();scrollTo(0,0)};
+const TITLE=$('h1').textContent;
+const ring=(all,left)=>{const r=$('#ring'),t=r.querySelector('text'),on=r.querySelector('.on');r.toggleAttribute('hidden',!all);if(!all)return;t.textContent=left||'';t.style.fontSize=left>99?'18px':'';r.querySelector('path').style.display=left?'none':'';
+  on.style.strokeDasharray=(all-left)/all*100+' 100';on.style.opacity=left<all?1:0};
 const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
-  $('#send').hidden=view!=='list'||!left;
+  $('#send').hidden=view!=='list'||!left;$('h1').textContent={list:TITLE,hist:'History',notes:'Notes'}[view];ring(view==='list'?a.length:0,left);
   if(view==='notes')return drawNotes();
-  $('#n').textContent=a.length?left?left+' to buy':'All bought':'';
+  $('#n').textContent=view==='list'&&a.length?left?`${done} of ${a.length} bought`:'All bought':'';
   if(view==='hist')return history();
   const due=notes().filter(n=>n.remind&&n.remind<=today()).sort((x,y)=>x.remind.localeCompare(y.remind));
   $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Tap the box above, type an item and pick its category.</div>`:`<div class="empty">Opening your list…</div>`):
@@ -399,7 +407,7 @@ const act={
 const set=(i,v,m)=>{write(i.id,{...body(i),...v});toast(`${i.name} ${m}`,()=>write(i.id,body(i)))};
 $('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i){opened=null;act[b.dataset.a](i);draw()}}const o=e.target.closest('[data-open]');if(o){opened=opened===o.dataset.open?null:o.dataset.open;draw()}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
 
-$('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
+for(const[k,i]of[['list','shopping-basket'],['hist','history'],['notes','sticky-note']])$('#v-'+k).insertAdjacentHTML('afterbegin',ic(i));$('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
 drawCats();draw();
 store=deviceStore();open();
 store.watch(o=>{saved=o;loaded=true;draw()});
