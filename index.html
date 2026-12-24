@@ -107,6 +107,26 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 :root dl{row-gap:5px}:root dd{position:relative;padding-left:16px}:root dd::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:currentColor}
 /* notes and reminders without a colour need a tint of their own on the white page */
 .notes,.r,#editor{--card:light-dark(#f3eef5,#241c27)}
+
+/* ---- Shopping mode ---- */
+/* the way in sits on the Today line, so it takes no space of its own */
+.th{display:flex;align-items:center;gap:8px;margin:-6px 0 6px}.th h2{flex:1;margin:0 2px}#start{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:700;font-size:15px;white-space:nowrap;color:var(--dark)}#start span{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 11px;border-radius:99px;background:var(--lemon)}#start svg{width:18px;height:18px}@media(max-width:359px){.th small{display:none}}
+#shop{position:fixed;inset:0;z-index:1;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding-bottom:110px}html.shopping{overflow:hidden}
+#shop>*{max-width:760px;margin-inline:auto}
+#shop .top{max-width:none;position:sticky;top:0;z-index:1;background:var(--plum);color:#fff;border-radius:0 0 26px 26px;padding:16px max(16px,50% - 364px)}
+#shop .top div{display:flex;align-items:center;gap:14px}#shop .top p{flex:1;margin:0;font:800 27px/1.1 Gabarito,sans-serif;letter-spacing:-.02em}#shop .top p small{font:500 16px Figtree,sans-serif;letter-spacing:0;color:#e4d5e7;margin-top:3px}
+#shop .stop{min-height:46px;padding:0 18px;border-radius:14px;background:var(--plum2);font-weight:600}
+#shop .ring{width:60px;height:60px;stroke-width:6}.ring .on{stroke:var(--lemon);transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .4s}.ring .off{stroke:#6b4175}.ring text{font:800 22px Gabarito,sans-serif;fill:#fff;stroke:none;text-anchor:middle}
+#shop main{padding:18px 16px 0}#shop h3{font-size:21px}
+.big{transition:opacity .25s,transform .25s}.big .get{flex:1;display:flex;align-items:center;gap:15px;min-height:78px;padding:10px 4px 10px 16px;text-align:left}.big .get>span{flex:1;overflow-wrap:anywhere}
+.big b{font:700 25px/1.15 Gabarito,sans-serif}.big em{font:700 25px/1.15 Gabarito,sans-serif;color:var(--e);white-space:nowrap;margin-left:9px}.big .get small{font-size:16px;margin-top:3px}
+.big i{width:38px;height:38px;flex:none;border-radius:50%;border:2.5px solid var(--k);background:var(--bg);display:grid;place-items:center;color:var(--card)}.big i svg{width:23px;height:23px;stroke-width:3.2;opacity:0}
+.big.got{opacity:.45;transform:translateX(14px)}.big.got i{background:var(--ok);border-color:var(--ok)}.big.got i svg{opacity:1}
+.big .miss{flex:none;min-height:48px;padding:0 16px 0 10px;font-size:15px;font-weight:600;color:var(--e)}
+#shop h2{margin:28px 2px 10px;font-size:21px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border-radius:99px;background:light-dark(#f3eef5,#241c27);font-weight:500;text-align:left;overflow-wrap:anywhere}.chips svg{width:17px;height:17px;stroke-width:3;color:var(--c)}
+.end{text-align:center;padding:30px 0 6px}.end .ring{width:132px!important;height:132px!important;margin:0 auto 20px;stroke-width:5!important}.end .ring .off{stroke:light-dark(#eee6f0,#3b323f)}.end .ring .on,.end .ring path{stroke:var(--ok)}.end h2{font-size:32px!important;margin:0 0 6px!important}.end p{margin:0;color:var(--mute);font-size:18px}
+.do{display:block;width:100%;min-height:58px;margin-top:12px;border-radius:16px;font-weight:700;font-size:18px;background:light-dark(#f3eef5,#241c27)}.do.main{background:var(--lemon);color:var(--dark)}
+@media(prefers-reduced-motion:reduce){.big,.ring .on{transition:none}}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
 <header><div class="t"><svg id="ring" viewBox="0 0 60 60" aria-hidden="true" hidden><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100"/><path d="m21 31 6 6 12-13"/><text x="30" y="37.5"></text></svg><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><button id="send" aria-label="Send the list" hidden></button></div>
@@ -127,11 +147,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <footer id="version"></footer>
 <nav class="tabs" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></nav>
 <dialog id="dlg"></dialog>
+<div id="shop" role="dialog" aria-modal="true" aria-label="Shopping mode" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.7.0';
+const RELEASE='1.8.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -239,10 +260,24 @@ const openNote=id=>{const was=readNotes()[id];writing={id:id||Date.now().toStrin
 const saveNote=v=>{Object.assign(writing.now,v);keep(writing.id,writing.now.text.trim()?writing.now:null)};
 const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;if(was&&!now.text.trim())toast('Empty note deleted',()=>{keep(id,was);draw()})};
 const show=v=>{closeNote();opened=null;view=v;draw();scrollTo(0,0)};
+/* ---- Shopping mode: only what is due today, in rows big enough to tap while walking ---- */
+let shopping=false,lock=null;
+const todays=()=>items().filter(i=>!i.gone&&i.plan<=today()).sort((x,y)=>x.at-y.at);
+const ringArt=(part,mid)=>`<svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100" style="stroke-dasharray:${part*100} 100;opacity:${part?1:0}"/>${mid?`<text x="30" y="37.5">${mid}</text>`:'<path d="m21 31 6 6 12-13"/>'}</svg>`;
+/* keeps the screen on; iPhone allows it for home screen apps from iOS 18.4. It ends whenever the page is hidden, so ask again on coming back */
+const wake=async()=>{try{if(shopping&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch{lock=null}};
+const chips=(l,icon,c,a,say)=>`<div class="chips" style="--c:var(${c})">${l.map(i=>`<button data-do="${a}" data-id="${i.id}" aria-label="${say(esc(i.name))}">${ic(icon)}${esc(i.name)}</button>`).join('')}</div>`;
+const drawShop=()=>{const el=$('#shop');if(!shopping)return;const all=todays(),got=all.filter(i=>i.done),miss=all.filter(i=>status(i)==='notfound'),left=all.filter(i=>!i.done&&status(i)!=='notfound'),part=all.length?(got.length+miss.length)/all.length:1;
+  const row=i=>`<li class="big" id="b-${i.id}"><button class="get" data-do="get" data-id="${i.id}" aria-label="Got ${esc(i.name)}"><i>${ic('check')}</i><span><b>${esc(i.name)}</b>${i.qty?`<em>${/^\d+$/.test(i.qty)?'× ':''}${esc(i.qty)}</em>`:''}${i.note?`<small>${esc(i.note)}</small>`:''}</span></button><button class="miss" data-do="miss" data-id="${i.id}" aria-label="${esc(i.name)} not found">Not found</button></li>`;
+  const known=k=>CATS.some(c=>c[0]===k)?k:'other',list=CATS.map(([k,l,icon,c])=>{const g=left.filter(i=>known(i.cat)===k);return g.length?`<section style="--k:${c}"><h3>${ic(icon)}${l}</h3><ul>${g.map(row).join('')}</ul></section>`:''}).join('');
+  const basket=got.length?`<h2>In your basket</h2>${chips(got,'check','--ok','back',n=>`Put ${n} back on the list`)}`:'',missed=miss.length?`<h2>Not found</h2>${chips(miss,'x','--miss','retry',n=>`Look for ${n} again`)}`:'';
+  const top=`<div class="top"><div>${left.length?ringArt(part,left.length):''}<p>${left.length?'Shopping':'All done'}<small>${got.length} of ${all.length} in your basket</small></p><button class="stop" data-do="stop">${left.length?'Stop':'Close'}</button></div></div>`;
+  const y=el.scrollTop;el.innerHTML=top+`<main>${left.length?list+missed+basket:`<div class="end">${ringArt(1,'')}<h2>${miss.length?`You got ${got.length} of ${all.length}`:'You got everything'}</h2><p>${miss.length?'What wasn’t there can wait for tomorrow.':'Nothing left to look for today.'}</p></div>${missed}${miss.length?`<button class="do" data-do="tomorrow">Try ${miss.length>1?`these ${miss.length}`:'this'} again tomorrow</button>`:''}<button class="do main" data-do="finish">Finish shopping</button>${basket}`}</main>`;el.scrollTop=y};
+const mode=on=>{shopping=on;opened=null;$('#shop').hidden=!on;document.documentElement.classList.toggle('shopping',on);for(const e of document.querySelectorAll('header,#list,.tabs'))e.inert=on;if(on){$('#toast').hidden=true;$('#shop').scrollTop=0;drawShop();$('#shop .stop').focus({preventScroll:true});wake()}else{lock?.release().catch(()=>{});lock=null;draw();scrollTo(0,0)}};
 const TITLE=$('h1').textContent;
 const ring=(all,left)=>{const r=$('#ring'),t=r.querySelector('text'),on=r.querySelector('.on');r.toggleAttribute('hidden',!all);if(!all)return;t.textContent=left||'';t.style.fontSize=left>99?'18px':'';r.querySelector('path').style.display=left?'none':'';
   on.style.strokeDasharray=(all-left)/all*100+' 100';on.style.opacity=left<all?1:0};
-const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
+const draw=()=>{drawShop();$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
   $('#send').hidden=view!=='list'||!left;$('h1').textContent={list:TITLE,hist:'History',notes:'Notes'}[view];ring(view==='list'?a.length:0,left);
   if(view==='notes')return drawNotes();
@@ -250,7 +285,7 @@ const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$(
   if(view==='hist')return history();
   const due=notes().filter(n=>n.remind&&n.remind<=today()).sort((x,y)=>x.remind.localeCompare(y.remind));
   $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Tap the box above, type an item and pick its category.</div>`:`<div class="empty">Opening your list…</div>`):
-  [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;const rem=t==='Today'?reminders(due):'';return l.length||rem?`<h2>${t} <small>${n?n+' to buy':l.length?'All bought':'Nothing to buy'}</small></h2>${rem}${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
+  [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;const rem=t==='Today'?reminders(due):'';const h=`<h2>${t} <small>${n?n+' to buy':l.length?'All bought':'Nothing to buy'}</small></h2>`;return l.length||rem?`${t==='Today'&&n?`<div class="th">${h}<button id="start"><span>${ic('shopping-basket')}Start shopping</span></button></div>`:h}${rem}${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
   if(f)[...document.querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus()};
 const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="button" role="radio" aria-checked="${k===cat}" data-c="${k}">${ic(i)}${l}</button>`).join('');
 const remove=l=>{l.forEach(i=>write(i.id,null));toast(l[0].name+' removed',()=>l.forEach(i=>write(i.id,body(i))))};
@@ -405,9 +440,17 @@ const act={
   later:postpone,edit,del:i=>remove([i]),
   again:i=>{const id=create(i,today());toast(i.name+' is on your list for today',()=>write(id,null))}};
 const set=(i,v,m)=>{write(i.id,{...body(i),...v});toast(`${i.name} ${m}`,()=>write(i.id,body(i)))};
-$('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i){opened=null;act[b.dataset.a](i);draw()}}const o=e.target.closest('[data-open]');if(o){opened=opened===o.dataset.open?null:o.dataset.open;draw()}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
+$('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i){opened=null;act[b.dataset.a](i);draw()}}const o=e.target.closest('[data-open]');if(o){opened=opened===o.dataset.open?null:o.dataset.open;draw()}if(e.target.closest('#start'))return mode(true);if(e.target.id==='clear')clear(items().filter(i=>i.done))});
 
 for(const[k,i]of[['list','shopping-basket'],['hist','history'],['notes','sticky-note']])$('#v-'+k).insertAdjacentHTML('afterbegin',ic(i));$('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
+$('#shop').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,i=items().find(x=>x.id===b.dataset.id);
+  if(a==='stop')mode(false);
+  if(a==='get'&&i){const li=b.closest('li');if(li.classList.contains('got'))return;li.classList.add('got');setTimeout(()=>act.buy(i),300)}
+  if(a==='miss'&&i)act.miss(i);if((a==='back'||a==='retry')&&i)act[a](i);
+  if(a==='tomorrow'){for(const x of todays().filter(x=>status(x)==='notfound'))write(x.id,{...body(x),plan:plus(1),log:[...x.log,{t:today(),s:'postponed',to:plus(1)}]});toast('Moved to tomorrow')}
+  if(a==='finish'){const l=todays().filter(x=>x.done);mode(false);if(l.length)clear(l)}});
+document.addEventListener('visibilitychange',wake);
+
 drawCats();draw();
 store=deviceStore();open();
 store.watch(o=>{saved=o;loaded=true;draw()});
