@@ -128,7 +128,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.6.0';
+const RELEASE='1.6.1';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -255,22 +255,29 @@ const toSend=()=>{const a=items().filter(i=>!i.gone&&!i.done).sort((x,y)=>x.plan
   return[...CATS.map(([k,label,icon,colour])=>({label,icon,colour,items:now.filter(i=>known(i.cat)===k)})),{label:'Later',icon:'calendar-days',colour:'#7a7280',items:later.map(i=>({...i,tail:day(i.plan)}))}].filter(b=>b.items.length)};
 const times=q=>/^\d+$/.test(q);
 const listText=()=>['Shopping list',...toSend().map(b=>[b.label,...b.items.map(i=>`• ${i.name}${i.qty?(times(i.qty)?' × ':', ')+i.qty:''}${i.note?` (${i.note})`:''}${i.tail?`, ${i.tail}`:''}`)].join('\n'))].join('\n\n');
-/* the picture: drawn in the light colours, twice the size, smaller only when a very long list would be too big for a phone to draw */
+/* the pictures: drawn in the light colours at twice the size. A long list becomes several, each no taller than a phone screen, so that chat apps don't shrink the words */
 const mix=(a,b,p)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=h(a),y=h(b);return'rgb('+x.map((v,i)=>Math.round(v*p+y[i]*(1-p))).join()+')'};
-const picture=async(blocks,count,date)=>{
+const pictures=async(blocks,count,date)=>{
   const W=540,P=20,INK='#251a29',T='Gabarito,sans-serif',B='Figtree,sans-serif';
   await Promise.all(['700 40px '+T,'500 21px '+B,'600 21px '+B].map(f=>document.fonts.load(f).catch(()=>{})));
-  const c=document.createElement('canvas'),g=c.getContext('2d');
+  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=1;
   const wrap=(t,font,w)=>{g.font=font;const out=[];let l='';for(let word of t.split(/\s+/)){while(g.measureText(word).width>w){let n=word.length;while(g.measureText(word.slice(0,n)).width>w)n--;if(l){out.push(l);l=''}out.push(word.slice(0,n));word=word.slice(n)}const n=l?l+' '+word:word;if(g.measureText(n).width>w){out.push(l);l=word}else l=n}if(l)out.push(l);return out};
   const icon=(svg,col)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`)});
-  /* measure first, so that the picture is exactly as tall as the list */
-  const X=P+62,R=W-P-20;let y=132;
-  for(const b of blocks){b.y=y;let h=62;for(const i of b.items){g.font='600 21px '+B;const q=i.qty?g.measureText(i.qty).width+14:0;i.l=wrap(i.name,'500 21px '+B,R-X-q);i.n=[i.note,i.tail].filter(Boolean).flatMap(t=>wrap(t,'400 17px '+B,R-X));i.h=22+i.l.length*27+i.n.length*22;h+=i.h}b.h=h+6;y+=b.h+14;b.img=await icon(b.icon,b.colour)}
-  const H=y+8,S=Math.min(2,Math.sqrt(16e6/(W*H)));c.width=W*S;c.height=H*S;g.scale(S,S);g.textBaseline='alphabetic';
+  const X=P+62,R=W-P-20;
+  for(const b of blocks){b.img=await icon(b.icon,b.colour);for(const i of b.items){g.font='600 21px '+B;const q=i.qty?g.measureText(i.qty).width+14:0;i.l=wrap(i.name,'500 21px '+B,R-X-q);i.n=[i.note,i.tail].filter(Boolean).flatMap(t=>wrap(t,'400 17px '+B,R-X));i.h=22+i.l.length*27+i.n.length*22}}
+  /* share the items out over pages of at most this height; a category that runs over is named again on the next page */
+  const split=max=>{const pages=[];let page;for(const b of blocks){let part;for(const i of b.items){
+      if(!page||page.y+(part?0:82)+i.h>max){pages.push(page={y:132,blocks:[]});part=null}
+      if(!part){page.blocks.push(part={...b,y:page.y,h:68,items:[]});page.y+=82}
+      part.items.push(i);part.h+=i.h;page.y+=i.h}}return pages};
+  /* as few pages as possible, then as even as possible */
+  let max=1160,pages=split(max);while(pages.length>1&&max>500&&split(max-20).length===pages.length)max-=20;pages=split(max);
+  const files=[];for(const[n,{y,blocks}]of pages.entries()){
+  const H=y+8,many=pages.length>1;c.width=W*2;c.height=H*2;g.scale(2,2);g.textBaseline='alphabetic';
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#43204a';g.beginPath();g.roundRect(0,0,W,112,[0,0,30,30]);g.fill();
   g.fillStyle='#fff';g.font='700 40px '+T;g.fillText('Shopping list',P+4,70);
-  g.textAlign='right';g.font='600 21px '+B;g.fillStyle='#ffd94a';g.fillText(count,W-P-4,55);g.font='500 18px '+B;g.fillStyle='#e4d5e7';g.fillText(date,W-P-4,82);g.textAlign='left';
+  g.textAlign='right';g.font='600 21px '+B;g.fillStyle='#ffd94a';g.fillText(count,W-P-4,55);g.font='500 18px '+B;g.fillStyle='#e4d5e7';g.fillText(many?`Picture ${n+1} of ${pages.length}`:date,W-P-4,82);g.textAlign='left';
   for(const b of blocks){const edge=mix(b.colour,'#1b0f20',.62);
     g.save();g.beginPath();g.roundRect(P,b.y,W-2*P,b.h,28);g.clip();g.fillStyle=mix(b.colour,'#ffffff',.17);g.fillRect(P,b.y,W-2*P,b.h);g.globalAlpha=.32;g.drawImage(b.img,W-P-122,b.y-32,104,104);g.restore();
     g.fillStyle=edge;g.font='700 27px '+T;g.fillText(b.label,P+20,b.y+42);let t=b.y+62;
@@ -279,19 +286,20 @@ const picture=async(blocks,count,date)=>{
       let v=t+32;g.fillStyle=INK;g.font='500 21px '+B;for(const l of i.l){g.fillText(l,X,v);v+=27}
       if(i.qty){const w=(g.measureText(i.l.at(-1)).width);g.fillStyle=edge;g.font='600 21px '+B;g.fillText(i.qty,X+w+8,v-27)}
       g.fillStyle=edge;g.font='400 17px '+B;v-=3;for(const l of i.n){g.fillText(l,X,v);v+=22}t+=i.h})}
-  return c};
-const listPicture=async()=>{const b=toSend().map(b=>({...b,icon:I[b.icon],items:b.items.map(i=>({...i,qty:i.qty&&(times(i.qty)?'× ':'')+i.qty}))})),n=b.reduce((n,b)=>n+b.items.length,0);
-  const c=await picture(b,n+' to buy',day(today())),f=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!f)throw Error('no picture');return new File([f],'shopping-list.png',{type:'image/png'})};
+  const f=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!f)throw Error('no picture');files.push(new File([f],`shopping-list${many?'-'+(n+1):''}.png`,{type:'image/png'}))}
+  return files};
+const listPictures=async()=>{const b=toSend().map(b=>({...b,icon:I[b.icon],items:b.items.map(i=>({...i,qty:i.qty&&(times(i.qty)?'× ':'')+i.qty}))})),n=b.reduce((n,b)=>n+b.items.length,0);
+  return pictures(b,n+' to buy',day(today()))};
 $('#send').innerHTML=ic('share');
 const sendText=async()=>{const text=listText();dlg.close();
   if(navigator.share)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);toast('List copied. Paste it into a message.')}catch{toast('The list could not be sent from this browser.')}};
-const sendPicture=async file=>{dlg.close();
-  if(navigator.canShare?.({files:[file]}))try{return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('Picture saved. Add it to a message.')};
+const sendPictures=async files=>{dlg.close();
+  if(navigator.canShare?.({files}))try{return await navigator.share({files})}catch(e){if(e.name==='AbortError')return}
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}toast(files.length>1?'Pictures saved. Add them to a message.':'Picture saved. Add it to a message.')};
 /* the picture is drawn before Picture can be tapped, because iPhone opens the share sheet only straight after a tap */
 $('#send').onclick=()=>{dlg.innerHTML=`<h2>Send the list</h2><div><button data-send="picture" class="go" disabled>Picture</button><button data-send="text">Text</button></div><div style="margin:0;grid-template-columns:1fr"><button data-no>Cancel</button></div>`;dlg.showModal();
-  const[p,t]=dlg.querySelectorAll('[data-send]');t.onclick=sendText;listPicture().then(f=>{p.onclick=()=>sendPicture(f);p.disabled=false},()=>{p.textContent='No picture'})};
+  const[p,t]=dlg.querySelectorAll('[data-send]');t.onclick=sendText;listPictures().then(f=>{p.onclick=()=>sendPictures(f);if(f.length>1)p.textContent=f.length+' pictures';p.disabled=false},()=>{p.textContent='No picture'})};
 /* postpone: the old date stays in the item's log */
 let moving;
 const move=d=>{const i=items().find(x=>x.id===moving);if(!isDate(d)||d<today())return $('#to').focus();dlg.close();if(!i||d===i.plan&&status(i)!=='notfound')return;const s=d>i.plan||d>today()&&status(i)==='notfound'?'postponed':'moved';
