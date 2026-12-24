@@ -34,17 +34,20 @@ form{display:flex;gap:8px}
 .tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
 .day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
-main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}
+main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats){display:none}
 section{margin-bottom:20px}
 h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
 ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden}
-li{display:flex;align-items:center}.i{flex-wrap:wrap;padding:10px 0 12px 14px}li+li{border-top:1px solid var(--line)}
-.i>div:first-child{flex:1;overflow-wrap:anywhere}.i b{font-weight:600}.q{font-weight:600;color:var(--mute);white-space:nowrap}.note{display:block;font-size:15px;overflow-wrap:anywhere}
+li{display:flex;align-items:center}.i{flex-wrap:wrap}li+li{border-top:1px solid var(--line)}
+.row{flex:1;min-height:54px;padding:9px 14px 9px 2px;text-align:left;overflow-wrap:anywhere;display:block}.row b{font-weight:500}.i.bought .row b{color:var(--mute)}
+/* the circle shows the status and marks an item bought in one tap */
+.dot{flex:none;align-self:stretch;width:52px;display:grid;place-items:center}.dot i{width:25px;height:25px;border-radius:50%;border:2px solid var(--s,color-mix(in srgb,var(--mute) 60%,transparent));display:grid;place-items:center;color:var(--s)}.dot svg{width:15px;height:15px;stroke-width:3}.bought .dot i{background:var(--s);color:var(--card)}
+.q{font-weight:600;color:var(--mute);white-space:nowrap}.note{display:block;font-size:15px;overflow-wrap:anywhere}
 small{display:block;font-size:14px;color:var(--mute)}small.late{color:var(--miss);font-weight:600}
-.st{display:flex;align-items:center;gap:5px;color:var(--s);font-weight:600}.st svg{width:16px;height:16px}
+.st{display:flex;align-items:center;gap:5px;color:var(--s);font-weight:600}.row .st{font-weight:500}.st svg{width:16px;height:16px}
 .bought{--s:var(--ok)}.notfound{--s:var(--miss)}.postponed{--s:var(--late)}.back{--s:var(--plan)}
-.acts{display:flex;gap:6px;width:100%;padding:8px 14px 0 0}
+.acts{display:flex;gap:6px;width:100%;padding:2px 12px 8px}.acts+.acts{padding-top:0;padding-bottom:12px}.acts .plain{color:var(--mute);background:none}
 .acts button{flex:1 1 auto;min-height:44px;padding:0 4px;border-radius:11px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:var(--s);background:color-mix(in srgb,var(--s) 11%,var(--card))}.acts svg{width:17px;height:17px}
 .x{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);flex:none}.x svg{width:18px;height:18px}
 .h{padding:12px 0 12px 14px;align-items:flex-start;gap:12px}.h>svg{color:color-mix(in srgb,var(--k) 78%,var(--ink));margin-top:1px}.h div{flex:1}.h b{font-weight:600;overflow-wrap:anywhere}.h .x{height:44px;margin-top:-9px}
@@ -107,7 +110,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.1.0';
+const RELEASE='1.2.0';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -169,14 +172,18 @@ const create=({name,cat,qty,note},d)=>{const id=Date.now().toString(36)+Math.ran
 
 /* an item's status is the last thing in its log */
 const status=i=>i.done?'bought':({notfound:'notfound',postponed:'postponed'})[i.log.at(-1)?.s]||'pending';
-const when=i=>{const s=status(i),l=i.log.at(-1),st=(icon,t)=>`<small class="st ${s}">${ic(icon)}${t}</small>`,late=i.plan<today();
-  return s==='bought'?st('check','Bought '+(l?.t?near(l.t):'')):s==='notfound'?st('search-x','Not found '+near(l.t)):late?`<small class="late">Overdue since ${day(i.plan)}</small>`:s==='postponed'?st('calendar-days','Postponed to '+near(i.plan)):`<small>For ${near(i.plan)}</small>`};
+const when=i=>{const s=status(i),l=i.log.at(-1),st=t=>`<small class="st">${t}</small>`,late=i.plan<today();
+  return s==='bought'?st('Bought '+(l?.t?near(l.t):'')):s==='notfound'?st('Not found '+near(l.t)):late?`<small class="late">Overdue since ${day(i.plan)}</small>`:s==='postponed'?st('Postponed to '+near(i.plan)):i.plan===today()?'':`<small>For ${near(i.plan)}</small>`};
 const acts=i=>{const s=status(i),b=(k,c,icon,l)=>`<button class="${c}" data-a="${k}" data-id="${esc(i.id)}" data-f="${k+esc(i.id)}" aria-label="${l}: ${esc(i.name)}">${ic(icon)}${l}</button>`;
-  return`<div class="acts">${s==='bought'?b('back','back','rotate-ccw','Move back to list'):b('buy','bought','check','Bought')+(s==='notfound'?b('retry','back','rotate-ccw','Try again'):b('miss','notfound','search-x','Not found'))+b('later','postponed','calendar-days','Postpone')}</div>`};
+  return`<div class="acts">${s==='bought'?b('back','back','rotate-ccw','Move back to list'):b('buy','bought','check','Bought')+(s==='notfound'?b('retry','back','rotate-ccw','Try again'):b('miss','notfound','search-x','Not found'))+b('later','postponed','calendar-days','Postpone')}</div><div class="acts">${b('edit','plain','pencil','Edit')}${b('del','plain','x','Remove')}</div>`};
+/* a row is just the name until it is tapped; one row is open at a time */
+let opened=null;
+const row=i=>{const s=status(i),o=opened===i.id,id=esc(i.id);
+  return`<li class="i ${s}"><button class="dot" data-a="${i.done?'back':'buy'}" data-id="${id}" data-f="dot${id}" aria-label="${i.done?'Move '+esc(i.name)+' back to list':'Mark '+esc(i.name)+' as bought'}"><i>${s==='bought'?ic('check'):s==='notfound'?ic('x'):''}</i></button><button class="row" data-open="${id}" data-f="row${id}" aria-expanded="${o}">${title(i)}${when(i)}</button>${o?acts(i):''}</li>`};
 const last=i=>i.log.at(-1)?.t||i.plan||'';
 const history=()=>{const a=items().sort((x,y)=>last(y).localeCompare(last(x))||y.at-x.at),g={};a.forEach(i=>(g[last(i).slice(0,7)]??=[]).push(i));
   $('#list').innerHTML=!a.length?(loaded?'<div class="empty"><h2>No history yet</h2>Items you plan, postpone and buy will show here with their dates.</div>':'<div class="empty">Opening your list…</div>'):Object.entries(g).map(([m,l])=>`<section><h2>${/^\d{4}-\d\d$/.test(m)?dt(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Earlier'}</h2><ul>${l.map(i=>{const c=CATS.find(c=>c[0]===i.cat)||CATS.at(-1);return`<li class="h" style="--k:${c[3]}">${ic(c[2])}<div>${title(i)}<dl>${i.log.map(e=>`<dt>${day(e.t)||'No date'}</dt><dd class="${{planned:'p',postponed:'l',moved:'p',retry:'p',notfound:'m',bought:'b'}[e.s]||''}">${e.s==='bought'?'Bought':e.s==='notfound'?'Not found':e.s==='retry'?'Trying again, for '+day(e.to):e.s==='postponed'?'Postponed to '+day(e.to):e.s==='moved'?'Moved to '+day(e.to):'Planned for '+day(e.to)}</dd>`).join('')}</dl>${!i.done?'':onList(i)?'<small class="on">On your list</small>':`<button class="again back" data-a="again" data-id="${esc(i.id)}" data-f="again${esc(i.id)}" aria-label="Buy again: ${esc(i.name)}">${ic('plus')}Buy again</button>`}</div><button class="x" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.name)} from history">${ic('x')}</button></li>`}).join('')}</ul></section>`).join('')};
-const byCat=a=>CATS.map(([k,l,i,c])=>{const g=a.filter(x=>(CATS.some(c=>c[0]===x.cat)?x.cat:'other')===k).sort((x,y)=>!!x.done-!!y.done||x.plan.localeCompare(y.plan)||x.at-y.at);return g.length?`<section style="--k:${c}"><h3>${ic(i)}${l}</h3><ul>${g.map(x=>`<li class="i"><div>${title(x)}${when(x)}</div><button class="x" data-f="edit${esc(x.id)}" data-a="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${ic('pencil')}</button><button class="x" data-f="x${esc(x.id)}" data-x="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button>${acts(x)}</li>`).join('')}</ul></section>`:''}).join('');
+const byCat=a=>CATS.map(([k,l,i,c])=>{const g=a.filter(x=>(CATS.some(c=>c[0]===x.cat)?x.cat:'other')===k).sort((x,y)=>!!x.done-!!y.done||x.plan.localeCompare(y.plan)||x.at-y.at);return g.length?`<section style="--k:${c}"><h3>${ic(i)}${l}</h3><ul>${g.map(row).join('')}</ul></section>`:''}).join('');
 /* ---- notes: their own localStorage key, {title, html, text, colour, at, pin, remind}, saved on every keystroke. text is the plain wording, and all that notes from before formatting have ---- */
 const NOTES='shopping-notes',readNotes=()=>{try{return JSON.parse(mem.get(NOTES))||{}}catch{return{}}};
 const keep=(id,v)=>{const a=readNotes();if(v)a[id]=v;else delete a[id];try{mem.set(NOTES,JSON.stringify(a))}catch{toast('That note was not saved. Your phone may be out of storage.')}};
@@ -206,14 +213,14 @@ const showNote=()=>{const{remind,pin,colour}=writing.now;$('#remind').value=remi
 const openNote=id=>{const was=readNotes()[id];writing={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),was,now:rich({text:'',...was})};view='notes';draw();$('#title').value=writing.now.title;$('#text').innerHTML=clean(parse(writing.now.html));caret=null;blank();marks();showNote();scrollTo(0,0);if(!was)$('#title').focus()};
 const saveNote=v=>{Object.assign(writing.now,v);keep(writing.id,writing.now.text.trim()?writing.now:null)};
 const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;if(was&&!now.text.trim())toast('Empty note deleted',()=>{keep(id,was);draw()})};
-const show=v=>{closeNote();view=v;draw();scrollTo(0,0)};
+const show=v=>{closeNote();opened=null;view=v;draw();scrollTo(0,0)};
 const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
   if(view==='notes')return drawNotes();
   $('#n').textContent=a.length?left?left+' to buy':'All bought':'';
   if(view==='hist')return history();
   const due=notes().filter(n=>n.remind&&n.remind<=today()).sort((x,y)=>x.remind.localeCompare(y.remind));
-  $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Type an item above, tap its category, then tap the plus.</div>`:`<div class="empty">Opening your list…</div>`):
+  $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Tap the box above, type an item and pick its category.</div>`:`<div class="empty">Opening your list…</div>`):
   [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;const rem=t==='Today'?reminders(due):'';return l.length||rem?`<h2>${t} <small>${n?n+' to buy':l.length?'All bought':'Nothing to buy'}</small></h2>${rem}${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
   if(f)[...document.querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus()};
 const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="button" role="radio" aria-checked="${k===cat}" data-c="${k}">${ic(i)}${l}</button>`).join('');
@@ -289,6 +296,9 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=
 /* quantity and note appear once there is something to add them to */
 const more=()=>$('#more').hidden=!['#new','#qty','#note'].some(k=>$(k).value);
 $('#adder').addEventListener('input',more);
+/* categories, date and quantity stay out of sight until an item is being added */
+$('#new').addEventListener('focus',()=>$('#adder').classList.add('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden)$('#adder').classList.remove('open')});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;try{mem.set('shopping-list-cat',cat)}catch{}
   document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x===b))});
 /* every status change is dated in the item's log; moving a bought item back takes the bought entry out */
@@ -297,10 +307,10 @@ const act={
   back:i=>set(i,{done:false,log:i.log.filter(x=>x.s!=='bought')},'moved back to your list'),
   miss:i=>set(i,{log:[...i.log,{t:today(),s:'notfound'}]},'marked not found'),
   retry:i=>{const plan=i.plan<today()?today():i.plan;set(i,{plan,log:[...i.log,{t:today(),s:'retry',to:plan}]},'is back to buy')},
-  later:postpone,edit,
+  later:postpone,edit,del:i=>remove([i]),
   again:i=>{const id=create(i,today());toast(i.name+' is on your list for today',()=>write(id,null))}};
 const set=(i,v,m)=>{write(i.id,{...body(i),...v});toast(`${i.name} ${m}`,()=>write(i.id,body(i)))};
-$('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i)act[b.dataset.a](i)}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
+$('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i){opened=null;act[b.dataset.a](i);draw()}}const o=e.target.closest('[data-open]');if(o){opened=opened===o.dataset.open?null:o.dataset.open;draw()}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
 
 $('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
 drawCats();draw();
