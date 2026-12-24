@@ -146,6 +146,18 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 .past .on{flex:none;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--s,var(--plan));white-space:nowrap}.past .on svg{width:15px;height:15px;stroke-width:2.8}
 .past .plus{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center}.past .plus i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:light-dark(#f3eef5,#2a222d);color:var(--ink)}.past .plus svg{width:18px;height:18px}.past .none{width:38px;flex:none}
 .past .full{width:100%;padding:0 2px 14px 50px}.past .full dl{margin-top:0}.past .full p{margin:0 0 6px;font-size:15px;color:var(--mute);overflow-wrap:anywhere}.past .do2{display:flex;gap:8px;margin-top:12px}.past .do2 button{min-height:44px;padding:0 15px;border-radius:12px;font-size:15px;font-weight:600;background:light-dark(#f3eef5,#2a222d)}
+
+/* ---- a tighter To buy page: the same design, with less height in the header, headings and rows. Rows stay 44px, enough for a thumb ---- */
+header{padding:13px 16px 12px;border-radius:0 0 22px 22px}
+.t{gap:12px}h1{font-size:clamp(22px,6.2vw,25px)}#n{font-size:15px;margin-top:0;line-height:1.3}
+#ring{width:46px;height:46px}#ring text{font-size:23px}
+#adder{margin-top:11px}#new{height:46px;border-radius:14px;font-size:17px}
+#adder:not(.open) #hint{min-height:0;margin-top:7px;font-size:13.5px}
+main,#editor{padding-top:13px}
+.th{margin:-5px 0 3px}h2{font-size:21px;margin-bottom:8px}section+h2{margin-top:20px}#start span{height:33px}
+:root section[style]{padding:9px 0 2px;margin-bottom:9px;border-radius:20px}:root section[style] h3{font-size:18px;margin:0 16px 1px}:root section[style] h3 svg{width:62px;height:62px;top:-18px;right:14px}
+.i .row{min-height:44px;padding-top:5px;padding-bottom:5px;font-size:16.5px}.i .dot{width:48px}.i .dot i{width:22px;height:22px}.i .dot svg{width:13px;height:13px}.i .note,.i small{font-size:13.5px;line-height:1.3}.i .row>svg{width:30px;height:30px}
+#clear{min-height:46px}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
 <header><div class="t"><svg id="ring" viewBox="0 0 60 60" aria-hidden="true" hidden><circle class="off" cx="30" cy="30" r="25"/><circle class="on" cx="30" cy="30" r="25" pathLength="100"/><path d="m21 31 6 6 12-13"/><text x="30" y="37.5"></text></svg><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><button id="send" aria-label="Send the list" hidden></button></div>
@@ -172,7 +184,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.10.0';
+const RELEASE='1.10.1';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
