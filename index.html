@@ -34,7 +34,7 @@ form{display:flex;gap:8px}
 .tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
 .day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input,dialog select{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
-main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats){display:none}
+main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}#adder:not(.open) :is(.day,#cats),#adder.open #hint{display:none}#hint{margin:8px 2px 0;font-size:14px;color:#e4d5e7}
 section{margin-bottom:20px}
 h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
@@ -94,6 +94,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <header><div class="t"><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="80" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
+<p id="hint">Start typing to choose a category and date</p>
 <div class="more" id="more" hidden><input form="f" id="qty" placeholder="Quantity" aria-label="Quantity" maxlength="20" autocomplete="off" enterkeyhint="done"><input form="f" id="note" placeholder="Note, if any" aria-label="Note" maxlength="120" autocomplete="off" enterkeyhint="done"></div>
 <div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
 <div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
@@ -111,7 +112,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;paddi
 <script>
 {
 /* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
-const RELEASE='1.3.0';
+const RELEASE='1.3.1';
 /* versions restarted at 1.1.0. Phones on the older numbers look for these two, so they still get the update message:
 const VERSION=5; const VERSION='4.2.0'; */
 /* Icons: Lucide (ISC licence) */
@@ -159,7 +160,7 @@ const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k
 const deviceStore=()=>{const K='shopping-list',read=()=>{try{return JSON.parse(mem.get(K))||{}}catch{return{}}};
   return{watch:cb=>cb(read()),put:async(id,v)=>{const a=read();a[id]=v;mem.set(K,JSON.stringify(a))},del:async id=>{const a=read();delete a[id];mem.set(K,JSON.stringify(a))}}};
 
-let view='list',picked=false,store,saved={},wait={},loaded=false,chosen='',cat='',tt;
+let view='list',picked=false,store,saved={},wait={},loaded=false,cat='',tt;
 let open;const ready=new Promise(r=>open=r),queue={};
 const items=()=>Object.entries({...saved,...wait}).filter(([,v])=>v).map(([id,v])=>({id,...full(v)}));
 const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button>Undo</button>':''}`;if(undo)t.querySelector('button').onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)};
@@ -290,8 +291,8 @@ $('#list').addEventListener('click',e=>{const d=e.target.closest('[data-note],[d
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=b.value.trim();if(!name)return b.focus();
-  const none=!cat,i={name,cat:cat||'other',qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=onList(i);
-  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();setCat(chosen);
+  const none=!cat,i={name,cat:cat||'other',qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=items().find(x=>!x.done&&same(none?{...i,cat:x.cat}:i,x));
+  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();
   if(old&&i.qty&&i.qty!==old.qty)return set(old,{qty:i.qty},'was on your list, so its quantity was changed');
   if(old)return toast(old.name+' is already on your list');
   create(i,picked?$('#date').value:today());if(none)toast(name+' is under Other. Edit it to change the category.')});
@@ -300,11 +301,10 @@ const more=()=>$('#more').hidden=!['#new','#qty','#note'].some(k=>$(k).value);
 $('#adder').addEventListener('input',more);
 /* categories, date and quantity stay out of sight until an item is being added */
 $('#new').addEventListener('focus',()=>$('#adder').classList.add('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden){$('#adder').classList.remove('open');chosen='';setCat('')}});
-/* no category to start with. A name used before brings its category back, a tapped one stays until the add box closes, and an item with none goes under Other */
+document.addEventListener('click',e=>{if(!e.target.closest('header')&&$('#more').hidden){$('#adder').classList.remove('open');setCat('')}});
+/* no category to start with. A tapped one stays until the add box closes, and an item with none goes under Other */
 const setCat=c=>{cat=c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x.dataset.c===c))};
-$('#new').addEventListener('input',e=>{const n=e.target.value.trim().toLowerCase(),l=items().filter(i=>i.name.toLowerCase()===n).sort((x,y)=>!!x.done-!!y.done||y.at-x.at)[0];setCat(n&&l?l.cat:chosen)});
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){chosen=b.dataset.c===cat?'':b.dataset.c;setCat(chosen)}});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCat(b.dataset.c===cat?'':b.dataset.c)});
 /* every status change is dated in the item's log; moving a bought item back takes the bought entry out */
 const act={
   buy:i=>set(i,{done:true,log:[...i.log,{t:today(),s:'bought'}]},'marked bought'),
