@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2{font-family:Gabarito,Figtree,sans-serif;margin:0;line-height:1.1}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;margin:0;line-height:1.1}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px}main :focus-visible{outline-color:var(--plum2)}
@@ -32,13 +32,15 @@ form{display:flex;gap:8px}
 #cats button{min-height:60px;border-radius:13px;display:grid;place-items:center;align-content:center;gap:4px;font-size:13px;font-weight:500;color:#eee2f0}
 #cats [aria-checked=true]{background:#fff;color:var(--dark);font-weight:600}
 .tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
-.day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,dialog input{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
+.day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
+.more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
 main{padding:20px 16px 110px}
 section{margin-bottom:20px}
-h2{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h2 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
+h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
+h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
 ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden}
 li{display:flex;align-items:center}.i{flex-wrap:wrap;padding:10px 0 12px 14px}li+li{border-top:1px solid var(--line)}
-.i>div:first-child{flex:1;overflow-wrap:anywhere}.i b{font-weight:600}
+.i>div:first-child{flex:1;overflow-wrap:anywhere}.i b{font-weight:600}.q{font-weight:600;color:var(--mute);white-space:nowrap}.note{display:block;font-size:15px;overflow-wrap:anywhere}
 small{display:block;font-size:14px;color:var(--mute)}small.late{color:var(--miss);font-weight:600}
 .st{display:flex;align-items:center;gap:5px;color:var(--s);font-weight:600}.st svg{width:16px;height:16px}
 .bought{--s:var(--ok)}.notfound{--s:var(--miss)}.postponed{--s:var(--late)}.back{--s:var(--plan)}
@@ -46,13 +48,14 @@ small{display:block;font-size:14px;color:var(--mute)}small.late{color:var(--miss
 .acts button{flex:1 1 auto;min-height:44px;padding:0 4px;border-radius:11px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:var(--s);background:color-mix(in srgb,var(--s) 11%,var(--card))}.acts svg{width:17px;height:17px}
 .x{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);flex:none}.x svg{width:18px;height:18px}
 .h{padding:12px 0 12px 14px;align-items:flex-start;gap:12px}.h>svg{color:color-mix(in srgb,var(--k) 78%,var(--ink));margin-top:1px}.h div{flex:1}.h b{font-weight:600;overflow-wrap:anywhere}.h .x{height:44px;margin-top:-9px}
+.again{margin:10px 0 2px;min-height:44px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--s);background:color-mix(in srgb,var(--s) 11%,var(--card))}.again svg{width:17px;height:17px}.on{margin-top:8px}
 dl{margin:6px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:15px}dt{color:var(--mute)}dd{margin:0}
 .p{color:var(--plan)}.l{color:var(--late)}.b{color:var(--ok);font-weight:600}.m{color:var(--miss);font-weight:600}
 dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:20px 16px;width:calc(100% - 32px);max-width:400px}dialog::backdrop{background:#1a0d1d99}dialog h2{display:block;font-size:21px;margin:0 0 14px;overflow-wrap:anywhere}
 dialog>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}dialog button{min-height:48px;border-radius:13px;background:var(--bg);font-weight:600}dialog .go{background:var(--lemon);color:var(--dark)}
 dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;width:100%;margin:5px 0 14px}dialog>label{display:block;font-weight:600;font-size:15px}
 #clear{width:100%;min-height:50px;border-radius:15px;background:var(--card);font-weight:600}
-.empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{justify-content:center;color:var(--ink);font-size:23px}
+.empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{color:var(--ink);font-size:23px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
 #toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding-right:10px}
 [hidden]{display:none!important}
@@ -61,6 +64,7 @@ dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;wi
 <header><div class="t"><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button></div></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="80" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
+<div class="more" id="more" hidden><input form="f" id="qty" placeholder="Quantity" aria-label="Quantity" maxlength="20" autocomplete="off" enterkeyhint="done"><input form="f" id="note" placeholder="Note, if any" aria-label="Note" maxlength="120" autocomplete="off" enterkeyhint="done"></div>
 <div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
 <div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
 <main id="list"></main>
@@ -71,6 +75,7 @@ dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;wi
 /* Icons: Lucide (ISC licence) */
 const I={
 "plus":` <path d="M5 12h14" /> <path d="M12 5v14" />`,
+"pencil":` <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />`,
 "x":` <path d="M18 6 6 18" /> <path d="m6 6 12 12" />`,
 "shopping-basket":` <path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" />`,
 "shirt":` <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />`,
@@ -110,6 +115,11 @@ const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${
 /* show the change at once, save it in the background, take it back if saving fails */
 const write=(id,v)=>{wait[id]=v;draw();queue[id]=(queue[id]||ready).then(()=>v?store.put(id,v):store.del(id)).then(()=>{if(v)saved[id]=v;else delete saved[id]}).catch(()=>toast('That change was not saved. Your phone may be out of storage.')).then(()=>{if(wait[id]===v){delete wait[id];draw()}})};
 const body=({id,...v})=>v;
+/* name with its quantity and note: "Milk × 2" for a plain number, "Rice, 5 kg" for anything else */
+const title=i=>`<b>${esc(i.name)}</b>${i.qty?`<span class="q">${/^\d+$/.test(i.qty)?' × ':', '}${esc(i.qty)}</span>`:''}${i.note?`<span class="note">${esc(i.note)}</span>`:''}`;
+const same=(a,b)=>a.cat===b.cat&&a.name.toLowerCase()===b.name.toLowerCase()&&(a.note||'').toLowerCase()===(b.note||'').toLowerCase();
+const onList=i=>items().find(x=>!x.done&&same(x,i));
+const create=({name,cat,qty,note},d)=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);write(id,{name,cat,...(qty&&{qty}),...(note&&{note}),done:false,at:Date.now(),plan:d,log:[{t:today(),s:'planned',to:d}]});return id};
 
 /* an item's status is the last thing in its log */
 const status=i=>i.done?'bought':({notfound:'notfound',postponed:'postponed'})[i.log.at(-1)?.s]||'pending';
@@ -119,13 +129,14 @@ const acts=i=>{const s=status(i),b=(k,c,icon,l)=>`<button class="${c}" data-a="$
   return`<div class="acts">${s==='bought'?b('back','back','rotate-ccw','Move back to list'):b('buy','bought','check','Bought')+(s==='notfound'?b('retry','back','rotate-ccw','Try again'):b('miss','notfound','search-x','Not found'))+b('later','postponed','calendar-days','Postpone')}</div>`};
 const last=i=>i.log.at(-1)?.t||i.plan||'';
 const history=()=>{const a=items().sort((x,y)=>last(y).localeCompare(last(x))||y.at-x.at),g={};a.forEach(i=>(g[last(i).slice(0,7)]??=[]).push(i));
-  $('#list').innerHTML=!a.length?(loaded?'<div class="empty"><h2>No history yet</h2>Items you plan, postpone and buy will show here with their dates.</div>':'<div class="empty">Opening your list…</div>'):Object.entries(g).map(([m,l])=>`<section><h2>${/^\d{4}-\d\d$/.test(m)?dt(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Earlier'}</h2><ul>${l.map(i=>{const c=CATS.find(c=>c[0]===i.cat)||CATS.at(-1);return`<li class="h" style="--k:${c[3]}">${ic(c[2])}<div><b>${esc(i.name)}</b><dl>${i.log.map(e=>`<dt>${day(e.t)||'No date'}</dt><dd class="${{planned:'p',postponed:'l',moved:'p',retry:'p',notfound:'m',bought:'b'}[e.s]||''}">${e.s==='bought'?'Bought':e.s==='notfound'?'Not found':e.s==='retry'?'Trying again, for '+day(e.to):e.s==='postponed'?'Postponed to '+day(e.to):e.s==='moved'?'Moved to '+day(e.to):'Planned for '+day(e.to)}</dd>`).join('')}</dl></div><button class="x" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.name)} from history">${ic('x')}</button></li>`}).join('')}</ul></section>`).join('')};
+  $('#list').innerHTML=!a.length?(loaded?'<div class="empty"><h2>No history yet</h2>Items you plan, postpone and buy will show here with their dates.</div>':'<div class="empty">Opening your list…</div>'):Object.entries(g).map(([m,l])=>`<section><h2>${/^\d{4}-\d\d$/.test(m)?dt(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Earlier'}</h2><ul>${l.map(i=>{const c=CATS.find(c=>c[0]===i.cat)||CATS.at(-1);return`<li class="h" style="--k:${c[3]}">${ic(c[2])}<div>${title(i)}<dl>${i.log.map(e=>`<dt>${day(e.t)||'No date'}</dt><dd class="${{planned:'p',postponed:'l',moved:'p',retry:'p',notfound:'m',bought:'b'}[e.s]||''}">${e.s==='bought'?'Bought':e.s==='notfound'?'Not found':e.s==='retry'?'Trying again, for '+day(e.to):e.s==='postponed'?'Postponed to '+day(e.to):e.s==='moved'?'Moved to '+day(e.to):'Planned for '+day(e.to)}</dd>`).join('')}</dl>${!i.done?'':onList(i)?'<small class="on">On your list</small>':`<button class="again back" data-a="again" data-id="${esc(i.id)}" data-f="again${esc(i.id)}" aria-label="Buy again: ${esc(i.name)}">${ic('plus')}Buy again</button>`}</div><button class="x" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.name)} from history">${ic('x')}</button></li>`}).join('')}</ul></section>`).join('')};
+const byCat=a=>CATS.map(([k,l,i,c])=>{const g=a.filter(x=>(CATS.some(c=>c[0]===x.cat)?x.cat:'other')===k).sort((x,y)=>!!x.done-!!y.done||x.plan.localeCompare(y.plan)||x.at-y.at);return g.length?`<section style="--k:${c}"><h3>${ic(i)}${l}</h3><ul>${g.map(x=>`<li class="i"><div>${title(x)}${when(x)}</div><button class="x" data-f="edit${esc(x.id)}" data-a="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${ic('pencil')}</button><button class="x" data-f="x${esc(x.id)}" data-x="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button>${acts(x)}</li>`).join('')}</ul></section>`:''}).join('');
 const draw=()=>{$('#adder').hidden=view!=='list';$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
   $('#n').textContent=a.length?left?left+' to buy':'All bought':'';
   if(view==='hist')return history();
   $('#list').innerHTML=!a.length?(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Type an item above, tap its category, then tap the plus.</div>`:`<div class="empty">Opening your list…</div>`):
-  CATS.map(([k,l,i,c])=>{const g=a.filter(x=>(CATS.some(c=>c[0]===x.cat)?x.cat:'other')===k).sort((x,y)=>!!x.done-!!y.done||x.plan.localeCompare(y.plan)||x.at-y.at);return g.length?`<section style="--k:${c}"><h2>${ic(i)}${l}</h2><ul>${g.map(x=>`<li class="i"><div><b>${esc(x.name)}</b>${when(x)}</div><button class="x" data-f="x${esc(x.id)}" data-x="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button>${acts(x)}</li>`).join('')}</ul></section>`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
+  [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;return l.length?`<h2>${t} <small>${n?n+' to buy':'All bought'}</small></h2>${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
   if(f)[...document.querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus()};
 const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="button" role="radio" aria-checked="${k===cat}" data-c="${k}">${ic(i)}${l}</button>`).join('');
 const remove=l=>{l.forEach(i=>write(i.id,null));toast(l[0].name+' removed',()=>l.forEach(i=>write(i.id,body(i))))};
@@ -136,15 +147,25 @@ const dlg=$('#dlg');let moving;
 const move=d=>{const i=items().find(x=>x.id===moving);if(!isDate(d)||d<today())return $('#to').focus();dlg.close();if(!i||d===i.plan&&status(i)!=='notfound')return;const s=d>i.plan||d>today()&&status(i)==='notfound'?'postponed':'moved';
   write(i.id,{...body(i),plan:d,log:[...i.log,{t:today(),s,to:d}]});toast(`${i.name} ${s} to ${near(d)}`,()=>write(i.id,body(i)))};
 const postpone=i=>{moving=i.id;dlg.innerHTML=`<h2>Postpone ${esc(i.name)}</h2><div><button data-d="${plus(1)}">Tomorrow</button><button data-d="${plus(7)}">In a week</button></div><label>Or pick a date<input type="date" id="to" min="${today()}" value="${i.plan>today()?i.plan:plus(1)}"></label><div style="margin:0"><button data-no>Cancel</button><button class="go">Postpone</button></div>`;dlg.showModal()};
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-no]'))return dlg.close();const b=e.target.closest('button');if(b)move(b.dataset.d||$('#to').value)});
+const edit=i=>{moving=i.id;const f=(id,l,v,m)=>`<label>${l}<input id="${id}" value="${esc(v)}" maxlength="${m}" autocomplete="off" enterkeyhint="done"></label>`;
+  dlg.innerHTML=`<h2>Edit item</h2>${f('e-name','Name',i.name,80)}${f('e-qty','Quantity',i.qty,20)}${f('e-note','Note',i.note,120)}<div style="margin:0"><button data-no>Cancel</button><button class="go" data-save>Save</button></div>`;dlg.showModal()};
+const save=()=>{const i=items().find(x=>x.id===moving),v=k=>$('#e-'+k).value.trim(),name=v('name');if(!name)return $('#e-name').focus();dlg.close();
+  if(i&&(name!==i.name||v('qty')!==(i.qty||'')||v('note')!==(i.note||'')))set(i,{name,qty:v('qty'),note:v('note')},'changed')};
+dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id.startsWith('e-')){e.preventDefault();save()}});
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-save]'))return save();if(e.target===dlg||e.target.closest('[data-no]'))return dlg.close();const b=e.target.closest('button');if(b)move(b.dataset.d||$('#to').value)});
 $('#date').addEventListener('change',e=>{picked=isDate(e.target.value)&&e.target.value!==today();if(!picked)e.target.value=today()});
 $('#v-list').onclick=()=>{view='list';draw()};$('#v-hist').onclick=()=>{view='hist';draw();scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=b.value.trim();if(!name)return b.focus();
-  const d=picked?$('#date').value:today(),t=today(),old=items().find(i=>!i.done&&i.cat===cat&&i.name.toLowerCase()===name.toLowerCase());b.value='';b.focus();
+  const i={name,cat,qty:$('#qty').value.trim(),note:$('#note').value.trim()},old=onList(i);
+  ['#new','#qty','#note'].forEach(k=>$(k).value='');more();b.focus();
+  if(old&&i.qty&&i.qty!==old.qty)return set(old,{qty:i.qty},'was on your list, so its quantity was changed');
   if(old)return toast(old.name+' is already on your list');
-  write(Date.now().toString(36)+Math.random().toString(36).slice(2,8),{name,cat,done:false,at:Date.now(),plan:d,log:[{t,s:'planned',to:d}]})});
+  create(i,picked?$('#date').value:today())});
+/* quantity and note appear once there is something to add them to */
+const more=()=>$('#more').hidden=!['#new','#qty','#note'].some(k=>$(k).value);
+$('#adder').addEventListener('input',more);
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;try{mem.set('shopping-list-cat',cat)}catch{}
   document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-checked',x===b))});
 /* every status change is dated in the item's log; moving a bought item back takes the bought entry out */
@@ -153,7 +174,8 @@ const act={
   back:i=>set(i,{done:false,log:i.log.filter(x=>x.s!=='bought')},'moved back to your list'),
   miss:i=>set(i,{log:[...i.log,{t:today(),s:'notfound'}]},'marked not found'),
   retry:i=>{const plan=i.plan<today()?today():i.plan;set(i,{plan,log:[...i.log,{t:today(),s:'retry',to:plan}]},'is back to buy')},
-  later:postpone};
+  later:postpone,edit,
+  again:i=>{const id=create(i,today());toast(i.name+' is on your list for today',()=>write(id,null))}};
 const set=(i,v,m)=>{write(i.id,{...body(i),...v});toast(`${i.name} ${m}`,()=>write(i.id,body(i)))};
 $('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i)act[b.dataset.a](i)}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
 
