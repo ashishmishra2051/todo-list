@@ -58,9 +58,12 @@ dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;wi
 .empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{color:var(--ink);font-size:23px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
 #toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding-right:10px}
+#update{position:sticky;top:0;z-index:1;display:block;width:100%;min-height:52px;padding:8px 16px;background:var(--lemon);color:var(--dark);font-weight:600}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;padding:0 16px 100px}
 [hidden]{display:none!important}
 @media(max-width:359px){.acts svg{display:none}#cats button{font-size:12px}}
 </style></head><body>
+<button id="update" hidden>Update ready. Tap to refresh.</button>
 <header><div class="t"><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button></div></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="80" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
@@ -68,10 +71,13 @@ dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;wi
 <div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
 <div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
 <main id="list"></main>
+<footer id="version"></footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
+/* raise this by one with every change, so phones can tell that there is an update */
+const VERSION=4;
 /* Icons: Lucide (ISC licence) */
 const I={
 "plus":` <path d="M5 12h14" /> <path d="M12 5v14" />`,
@@ -186,5 +192,14 @@ store.watch(o=>{saved=o;loaded=true;draw()});
 /* ask the browser not to clear the list, and keep a copy of the page for use offline */
 navigator.storage?.persist?.().catch(()=>{});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+/* compare with the published page on opening and on coming back; sw.js answers ?check from the network and saves that copy, so a refresh shows it */
+const say=t=>$('#version').textContent='Version '+VERSION+t;
+const check=async()=>{try{const r=await fetch('./?check',{cache:'no-store'}),v=r.ok&&+(await r.text()).match(/const VERSION=(\d+);/)?.[1];
+  if(!v)return say('');$('#update').hidden=v<=VERSION;say(v>VERSION?', update ready':', up to date')}catch{say('')}};
+$('#update').onclick=()=>location.reload();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+navigator.serviceWorker?.addEventListener('controllerchange',check);
+say('');check();
 }
 </script></body></html>

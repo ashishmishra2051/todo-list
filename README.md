@@ -10,3 +10,5 @@ It is a plain web page served by GitHub Pages. There is no sign-in and nothing t
 - `fonts/`: Figtree and Gabarito, with their licences
 
 Keep the web address the same. The saved list belongs to that address, so a new address starts empty.
+
+With every change, raise `VERSION` in `index.html` by one. The app shows it at the bottom and offers a refresh when a newer one is published.

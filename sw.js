@@ -21,5 +21,7 @@ self.addEventListener('fetch', e => {
     return r;
   });
   e.waitUntil(fresh.catch(() => {}));
+  /* the page asks for ?check to learn whether a newer version is published */
+  if (url.search === '?check') return e.respondWith(fresh);
   e.respondWith(caches.open(CACHE).then(c => c.match(key)).then(r => r || fresh));
 });
