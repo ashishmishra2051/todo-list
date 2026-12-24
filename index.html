@@ -23,18 +23,18 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 :focus-visible{outline:3px solid var(--lemon);outline-offset:2px}main :focus-visible{outline-color:var(--plum2)}
 header{background:var(--plum);color:#fff;padding:22px 16px 16px;border-radius:0 0 26px 26px}
-header>*,main{max-width:760px;margin-inline:auto}
-.t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}h1{font-size:clamp(25px,7.4vw,32px)}#n{display:block;min-height:24px}.t span{color:#e4d5e7}
+header>*,main,#editor{max-width:760px;margin-inline:auto}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}h1{font-size:clamp(25px,7.4vw,32px)}#n{white-space:nowrap}.t span{color:#e4d5e7}
 form{display:flex;gap:8px}
 #new{flex:1;height:54px;border:0;border-radius:15px;background:#fff;color:var(--dark);padding:0 16px;font-size:18px}#new::placeholder{color:#6f6474;opacity:1}
 #add{width:54px;height:54px;border-radius:15px;background:var(--lemon);color:var(--dark);display:grid;place-items:center;flex:none}#add svg{width:26px;height:26px}
 #cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
 #cats button{min-height:60px;border-radius:13px;display:grid;place-items:center;align-content:center;gap:4px;font-size:13px;font-weight:500;color:#eee2f0}
 #cats [aria-checked=true]{background:#fff;color:var(--dark);font-weight:600}
-.tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
+.tabs{display:flex;background:var(--plum2);border-radius:13px;padding:3px}.tabs button{flex:1;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}.tabs [aria-pressed=true]{background:#fff;color:var(--dark)}
 .day{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:500}.day input,.more input,dialog input{height:46px;border:0;border-radius:13px;background:var(--plum2);color:#fff;color-scheme:dark;padding:0 14px;font-size:16px;flex:1;appearance:none;-webkit-appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .more{display:flex;gap:8px;margin-top:10px}.more input::placeholder{color:#d9c8dd;opacity:1}#qty{flex:0 0 104px}
-main{padding:20px 16px 110px}
+main,#editor{padding:20px 16px 110px}#adder{margin-top:12px}
 section{margin-bottom:20px}
 h2{font-size:24px;margin:0 2px 12px}h2 small{display:inline;font:500 15px Figtree,sans-serif;margin-left:8px}section+h2{margin-top:30px}
 h3{font-size:19px;display:flex;align-items:center;gap:9px;margin:0 2px 8px}h3 svg{color:color-mix(in srgb,var(--k) 78%,var(--ink))}
@@ -58,30 +58,43 @@ dialog label input{background:var(--bg);color:var(--ink);color-scheme:inherit;wi
 .empty{text-align:center;color:var(--mute);padding:46px 20px}.empty h2{color:var(--ink);font-size:23px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;border-radius:14px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px #1a0d1d55}
 #toast button{color:var(--lemon);font-weight:700;min-height:48px;padding:0 12px}#toast span{padding-right:10px}
+.new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:15px;background:var(--lemon);color:var(--dark);font-weight:700;margin-bottom:14px}
+.n{display:block;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere}.n b{font-weight:600}.n p{margin:2px 0 0;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.n .meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.meta svg{width:15px;height:15px}
+.r{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:18px;margin-bottom:10px;padding:4px 14px 4px 0}.r .n{margin:0;padding:8px 0 8px 14px;flex:1}.r .ok{flex:none;min-height:44px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--card))}
+#text{display:block;width:100%;min-height:38vh;border:0;border-radius:18px;background:var(--card);color:var(--ink);font:inherit;padding:14px;resize:none;overflow:hidden}#text::placeholder{color:var(--mute);opacity:1}
+#editor .day{margin:12px 2px}#editor .day input{background:var(--card);color:var(--ink);color-scheme:inherit}
+.bar{display:flex;gap:8px}.bar button{flex:1;min-height:48px;border-radius:13px;background:var(--card);font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px}.bar svg{width:18px;height:18px}.bar .go{background:var(--lemon);color:var(--dark)}.bar [aria-pressed=true]{background:var(--plum2);color:#fff}#n-del{color:var(--miss)}
 #update{position:sticky;top:0;z-index:1;display:block;width:100%;min-height:52px;padding:8px 16px;background:var(--lemon);color:var(--dark);font-weight:600}
 footer{text-align:center;color:var(--mute);font-size:14px;margin-top:-80px;padding:0 16px 100px}
 [hidden]{display:none!important}
 @media(max-width:359px){.acts svg{display:none}#cats button{font-size:12px}}
 </style></head><body>
 <button id="update" hidden>Update ready. Tap to refresh.</button>
-<header><div class="t"><div><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button></div></div>
+<header><div class="t"><h1>Shopping list</h1><span id="n" aria-live="polite"></span></div><div class="tabs" role="group" aria-label="View"><button id="v-list" aria-pressed="true">To buy</button><button id="v-hist" aria-pressed="false">History</button><button id="v-notes" aria-pressed="false">Notes</button></div>
 <div id="adder">
 <form id="f"><input id="new" placeholder="What do you need?" aria-label="Item to buy" maxlength="80" autocomplete="off" enterkeyhint="done"><button id="add" aria-label="Add item"></button></form>
 <div class="more" id="more" hidden><input form="f" id="qty" placeholder="Quantity" aria-label="Quantity" maxlength="20" autocomplete="off" enterkeyhint="done"><input form="f" id="note" placeholder="Note, if any" aria-label="Note" maxlength="120" autocomplete="off" enterkeyhint="done"></div>
 <div class="day"><span>Plan for</span><input type="date" id="date" aria-label="Planned date"></div>
 <div id="cats" role="radiogroup" aria-label="Category"></div></div></header>
 <main id="list"></main>
+<div id="editor" hidden><textarea id="text" aria-label="Note" placeholder="Write anything. The first line becomes the title."></textarea>
+<div class="day"><span id="when">Remind me on</span><input type="date" id="remind" aria-labelledby="when"><button class="x" id="n-clear" aria-label="Remove reminder" hidden></button></div>
+<div class="bar"><button id="n-pin" aria-pressed="false"></button><button id="n-del"></button><button id="n-done" class="go">Done</button></div></div>
 <footer id="version"></footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
-/* raise this by one with every change, so phones can tell that there is an update */
-const VERSION=4;
+/* raise this with every change, so phones can tell that there is an update: big change . new feature . small fix */
+const VERSION='4.1.0';
+/* phones still on version 4 look for a whole number above 4 on the next line: const VERSION=5; */
 /* Icons: Lucide (ISC licence) */
 const I={
 "plus":` <path d="M5 12h14" /> <path d="M12 5v14" />`,
 "pencil":` <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />`,
+"trash-2":` <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" />`,
+"bell":` <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />`,
+"pin":` <path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />`,
 "x":` <path d="M18 6 6 18" /> <path d="m6 6 12 12" />`,
 "shopping-basket":` <path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" />`,
 "shirt":` <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />`,
@@ -137,12 +150,32 @@ const last=i=>i.log.at(-1)?.t||i.plan||'';
 const history=()=>{const a=items().sort((x,y)=>last(y).localeCompare(last(x))||y.at-x.at),g={};a.forEach(i=>(g[last(i).slice(0,7)]??=[]).push(i));
   $('#list').innerHTML=!a.length?(loaded?'<div class="empty"><h2>No history yet</h2>Items you plan, postpone and buy will show here with their dates.</div>':'<div class="empty">Opening your list…</div>'):Object.entries(g).map(([m,l])=>`<section><h2>${/^\d{4}-\d\d$/.test(m)?dt(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Earlier'}</h2><ul>${l.map(i=>{const c=CATS.find(c=>c[0]===i.cat)||CATS.at(-1);return`<li class="h" style="--k:${c[3]}">${ic(c[2])}<div>${title(i)}<dl>${i.log.map(e=>`<dt>${day(e.t)||'No date'}</dt><dd class="${{planned:'p',postponed:'l',moved:'p',retry:'p',notfound:'m',bought:'b'}[e.s]||''}">${e.s==='bought'?'Bought':e.s==='notfound'?'Not found':e.s==='retry'?'Trying again, for '+day(e.to):e.s==='postponed'?'Postponed to '+day(e.to):e.s==='moved'?'Moved to '+day(e.to):'Planned for '+day(e.to)}</dd>`).join('')}</dl>${!i.done?'':onList(i)?'<small class="on">On your list</small>':`<button class="again back" data-a="again" data-id="${esc(i.id)}" data-f="again${esc(i.id)}" aria-label="Buy again: ${esc(i.name)}">${ic('plus')}Buy again</button>`}</div><button class="x" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.name)} from history">${ic('x')}</button></li>`}).join('')}</ul></section>`).join('')};
 const byCat=a=>CATS.map(([k,l,i,c])=>{const g=a.filter(x=>(CATS.some(c=>c[0]===x.cat)?x.cat:'other')===k).sort((x,y)=>!!x.done-!!y.done||x.plan.localeCompare(y.plan)||x.at-y.at);return g.length?`<section style="--k:${c}"><h3>${ic(i)}${l}</h3><ul>${g.map(x=>`<li class="i"><div>${title(x)}${when(x)}</div><button class="x" data-f="edit${esc(x.id)}" data-a="edit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${ic('pencil')}</button><button class="x" data-f="x${esc(x.id)}" data-x="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button>${acts(x)}</li>`).join('')}</ul></section>`:''}).join('');
-const draw=()=>{$('#adder').hidden=view!=='list';$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
+/* ---- notes: their own localStorage key, {text, at, pin, remind}, saved on every keystroke ---- */
+const NOTES='shopping-notes',readNotes=()=>{try{return JSON.parse(mem.get(NOTES))||{}}catch{return{}}};
+const keep=(id,v)=>{const a=readNotes();if(v)a[id]=v;else delete a[id];try{mem.set(NOTES,JSON.stringify(a))}catch{toast('That note was not saved. Your phone may be out of storage.')}};
+const notes=()=>Object.entries(readNotes()).map(([id,v])=>({id,...v})).sort((x,y)=>!!y.pin-!!x.pin||y.at-x.at);
+const split=t=>{const[a,...b]=t.trim().split('\n');return[a,b.join('\n').trim()]};
+const bell=n=>n.remind?`<small class="st ${n.remind<=today()?'notfound':'postponed'}">${ic('bell')}${n.remind<today()?'Reminder from ':'Reminder '}${near(n.remind)}</small>`:'';
+const noteCard=(n,meta)=>{const[t,rest]=split(n.text);return`<button class="n" data-note="${esc(n.id)}" data-f="n${esc(n.id)}"><b>${esc(t)}</b>${rest?`<p>${esc(rest)}</p>`:''}<span class="meta">${meta}</span></button>`};
+const reminders=l=>l.map(n=>`<div class="r">${noteCard(n,bell(n))}<button class="ok" data-ok="${esc(n.id)}" aria-label="Done: ${esc(split(n.text)[0])}">Done</button></div>`).join('');
+const drawNotes=()=>{const l=notes();$('#n').textContent=l.length?l.length+(l.length>1?' notes':' note'):'';if(writing)return;
+  $('#list').innerHTML=`<button class="new" data-new>${ic('plus')}New note</button>`+(l.length?l.map(n=>noteCard(n,(n.pin?`<small class="st back">${ic('pin')}Pinned</small>`:'')+bell(n)+`<small>${near(iso(new Date(n.at))).replace(/^./,c=>c.toUpperCase())}</small>`)).join(''):'<div class="empty"><h2>No notes yet</h2>Write down anything you want to remember. Pick a date to see it at the top of Today.</div>')};
+/* the open note: its id, and how it was before, for undo */
+let writing=null;
+const grow=()=>{const t=$('#text');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+const showNote=()=>{const{remind,pin}=writing.now;$('#remind').value=remind||'';$('#n-clear').hidden=!remind;$('#n-pin').setAttribute('aria-pressed',!!pin);$('#n-pin').innerHTML=ic('pin')+(pin?'Pinned':'Pin')};
+const openNote=id=>{const was=readNotes()[id];writing={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),was,now:{text:'',...was}};view='notes';draw();$('#text').value=writing.now.text;showNote();grow();scrollTo(0,0);if(!was)$('#text').focus()};
+const saveNote=v=>{Object.assign(writing.now,v);keep(writing.id,writing.now.text.trim()?writing.now:null)};
+const closeNote=()=>{if(!writing)return;const{id,was,now}=writing;writing=null;if(was&&!now.text.trim())toast('Empty note deleted',()=>{keep(id,was);draw()})};
+const show=v=>{closeNote();view=v;draw();scrollTo(0,0)};
+const draw=()=>{$('#adder').hidden=view!=='list';$('#editor').hidden=!writing;$('#list').hidden=!!writing;$('#v-notes').setAttribute('aria-pressed',view==='notes');$('#v-list').setAttribute('aria-pressed',view==='list');$('#v-hist').setAttribute('aria-pressed',view==='hist');if(!picked)$('#date').value=today();
   const a=items().filter(i=>!i.gone),left=a.filter(i=>!i.done).length,done=a.length-left,f=document.activeElement?.dataset?.f;
+  if(view==='notes')return drawNotes();
   $('#n').textContent=a.length?left?left+' to buy':'All bought':'';
   if(view==='hist')return history();
-  $('#list').innerHTML=!a.length?(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Type an item above, tap its category, then tap the plus.</div>`:`<div class="empty">Opening your list…</div>`):
-  [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;return l.length?`<h2>${t} <small>${n?n+' to buy':'All bought'}</small></h2>${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
+  const due=notes().filter(n=>n.remind&&n.remind<=today()).sort((x,y)=>x.remind.localeCompare(y.remind));
+  $('#list').innerHTML=!a.length?(due.length?`<h2>Today</h2>${reminders(due)}`:'')+(loaded?`<div class="empty"><h2>Nothing to buy yet</h2>Type an item above, tap its category, then tap the plus.</div>`:`<div class="empty">Opening your list…</div>`):
+  [['Today',i=>i.plan<=today()],['Later',i=>i.plan>today()]].map(([t,f])=>{const l=a.filter(f),n=l.filter(i=>!i.done).length;const rem=t==='Today'?reminders(due):'';return l.length||rem?`<h2>${t} <small>${n?n+' to buy':l.length?'All bought':'Nothing to buy'}</small></h2>${rem}${byCat(l)}`:''}).join('')+(done?`<button id="clear">Move ${done} bought ${done>1?'items':'item'} to History</button>`:'');
   if(f)[...document.querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus()};
 const drawCats=()=>$('#cats').innerHTML=CATS.map(([k,l,i])=>`<button type="button" role="radio" aria-checked="${k===cat}" data-c="${k}">${ic(i)}${l}</button>`).join('');
 const remove=l=>{l.forEach(i=>write(i.id,null));toast(l[0].name+' removed',()=>l.forEach(i=>write(i.id,body(i))))};
@@ -160,7 +193,15 @@ const save=()=>{const i=items().find(x=>x.id===moving),v=k=>$('#e-'+k).value.tri
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id.startsWith('e-')){e.preventDefault();save()}});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-save]'))return save();if(e.target===dlg||e.target.closest('[data-no]'))return dlg.close();const b=e.target.closest('button');if(b)move(b.dataset.d||$('#to').value)});
 $('#date').addEventListener('change',e=>{picked=isDate(e.target.value)&&e.target.value!==today();if(!picked)e.target.value=today()});
-$('#v-list').onclick=()=>{view='list';draw()};$('#v-hist').onclick=()=>{view='hist';draw();scrollTo(0,0)};
+$('#v-list').onclick=()=>show('list');$('#v-hist').onclick=()=>show('hist');$('#v-notes').onclick=$('#n-done').onclick=()=>show('notes');
+$('#text').addEventListener('input',e=>{saveNote({text:e.target.value,at:Date.now()});grow();draw()});
+$('#remind').addEventListener('change',e=>{saveNote({remind:isDate(e.target.value)?e.target.value:''});showNote()});
+$('#n-clear').onclick=()=>{saveNote({remind:''});showNote()};
+$('#n-pin').onclick=()=>{saveNote({pin:!writing.now.pin});showNote()};
+$('#n-del').onclick=()=>{const{id,now}=writing;writing=null;keep(id,null);show('notes');if(now.text.trim())toast('Note deleted',()=>{keep(id,now);draw()})};
+$('#list').addEventListener('click',e=>{const d=e.target.closest('[data-note],[data-ok],[data-new]')?.dataset;if(!d)return;
+  if(d.new!==undefined)openNote();if(d.note)openNote(d.note);
+  if(d.ok){const n=readNotes()[d.ok];keep(d.ok,{...n,remind:''});draw();toast('Reminder done. The note is still in Notes.',()=>{keep(d.ok,n);draw()})}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 $('#f').addEventListener('submit',e=>{e.preventDefault();const b=$('#new'),name=b.value.trim();if(!name)return b.focus();
@@ -185,7 +226,7 @@ const act={
 const set=(i,v,m)=>{write(i.id,{...body(i),...v});toast(`${i.name} ${m}`,()=>write(i.id,body(i)))};
 $('#list').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){const i=items().find(y=>y.id===x.dataset.x);if(i)remove([i])}const b=e.target.closest('[data-a]');if(b){const i=items().find(y=>y.id===b.dataset.id);if(i)act[b.dataset.a](i)}if(e.target.id==='clear')clear(items().filter(i=>i.done))});
 
-$('#add').innerHTML=ic('plus');
+$('#add').innerHTML=ic('plus');$('#n-clear').innerHTML=ic('x');$('#n-del').innerHTML=ic('trash-2')+'Delete';
 drawCats();draw();
 store=deviceStore();open();
 store.watch(o=>{saved=o;loaded=true;draw()});
@@ -195,8 +236,9 @@ navigator.serviceWorker?.register('sw.js').catch(()=>{});
 
 /* compare with the published page on opening and on coming back; sw.js answers ?check from the network and saves that copy, so a refresh shows it */
 const say=t=>$('#version').textContent='Version '+VERSION+t;
-const check=async()=>{try{const r=await fetch('./?check',{cache:'no-store'}),v=r.ok&&+(await r.text()).match(/const VERSION=(\d+);/)?.[1];
-  if(!v)return say('');$('#update').hidden=v<=VERSION;say(v>VERSION?', update ready':', up to date')}catch{say('')}};
+const newer=(a,b)=>{const x=a.split('.'),y=b.split('.'),i=x.findIndex((n,k)=>+n!==+(y[k]||0));return i>=0&&+x[i]>+(y[i]||0)};
+const check=async()=>{try{const r=await fetch('./?check',{cache:'no-store'}),v=r.ok&&(await r.text()).match(/const VERSION='([\d.]+)';/)?.[1];
+  if(!v)return say('');const more=newer(v,VERSION);$('#update').hidden=!more;say(more?', update ready':', up to date')}catch{say('')}};
 $('#update').onclick=()=>location.reload();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 navigator.serviceWorker?.addEventListener('controllerchange',check);
