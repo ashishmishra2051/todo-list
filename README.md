@@ -1,6 +1,6 @@
 # Shopping list
 
-A simple shopping list by category, with planned dates and a history of what was bought.
+A simple shopping list by category, with quantities, notes, planned dates and a history of what was bought.
 
 It is a plain web page served by GitHub Pages. There is no sign-in and nothing to build. The list is saved only in the browser on the device where it is used, never in this repository.
 
